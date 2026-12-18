@@ -101,12 +101,9 @@ export default function AboutPage() {
                 </div>
               </dl>
             </div>
-            <div className="flex items-center gap-5 border-t border-white/25 pt-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-              <Image src="/assets/media/nurzhan-ashirbekov.png" alt="" width={96} height={96} className="size-16 shrink-0 rounded-full object-cover lg:size-24" unoptimized />
-              <div>
-                <p className="text-lg font-semibold">Mr. Nurzhan Ashirbekov</p>
-                <p className="mt-1 text-[#c8d9ce]">Director</p>
-              </div>
+            <div className="border-t border-white/25 pt-7 lg:border-t-0 lg:border-l lg:py-6 lg:pl-8">
+              <p className="text-xl font-semibold">Mr. Nurzhan Ashirbekov</p>
+              <p className="mt-1 text-[#c8d9ce]">Director</p>
             </div>
           </article>
 
