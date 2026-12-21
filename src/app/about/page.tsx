@@ -13,7 +13,6 @@ export const metadata = createPageMetadata(
 const locationGroups = [
   ["USA", "New York, Los Angeles, San Jose, Chicago, Houston"],
   ["India", "Bangalore, Mumbai, Chennai, Pune"],
-  ["Central Asia", "Almaty, Kazakhstan"],
   ["Middle East", "UAE, Egypt, Saudi Arabia, Iran, Iraq, Qatar, Bahrain, Turkey, Kuwait"],
   ["North America", "United States (USA), Canada, Mexico"],
   ["Far East", "Singapore, Hong Kong"],
@@ -86,25 +85,21 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <article id="anb-group-travel" aria-labelledby="anb-title" className="mt-9 grid scroll-mt-28 items-center gap-8 bg-[#284c3e] p-6 text-white lg:grid-cols-[1.4fr_1fr] lg:p-12">
+          <article id="anb-group-travel" aria-labelledby="anb-title" className="mt-9 grid scroll-mt-28 gap-8 bg-[#284c3e] p-6 text-white md:grid-cols-2 md:items-center md:p-10 lg:p-12">
             <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#d9edb1]">Featured client</p>
               <h3 id="anb-title" className="text-3xl font-medium tracking-tight lg:text-4xl">ANB Invest Group LLP</h3>
-              <p className="mt-2 text-[#d9edb1]">Almaty, Kazakhstan</p>
-              <dl className="mt-7 grid gap-5 border-t border-white/25 pt-5 sm:grid-cols-[auto_1fr] sm:gap-10">
-                <div>
-                  <dt className="text-sm text-[#c8d9ce]">Project</dt>
-                  <dd className="mt-1 font-semibold">ANB Group Travel</dd>
-                </div>
-                <div>
-                  <dt className="text-sm text-[#c8d9ce]">Services</dt>
-                  <dd className="mt-1 font-semibold">Android and web app development</dd>
-                </div>
-              </dl>
             </div>
-            <div className="border-t border-white/25 pt-7 lg:border-t-0 lg:border-l lg:py-6 lg:pl-8">
-              <p className="text-xl font-semibold">Mr. Nurzhan Ashirbekov</p>
-              <p className="mt-1 text-[#c8d9ce]">Director</p>
-            </div>
+            <dl className="grid gap-5 border-t border-white/25 pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-8">
+              <div>
+                <dt className="text-sm text-[#c8d9ce]">Project</dt>
+                <dd className="mt-1 text-xl font-semibold">ANB Group Travel</dd>
+              </div>
+              <div>
+                <dt className="text-sm text-[#c8d9ce]">Services</dt>
+                <dd className="mt-1 leading-7">Android and web application development</dd>
+              </div>
+            </dl>
           </article>
 
           <h3 className="mt-14 mb-6 text-2xl font-medium tracking-tight">Client locations</h3>
