@@ -56,43 +56,6 @@ export const caseStudies: CaseStudy[] = [
       "Delivered unified web and Android experience for travelers and travel agents",
     ],
   },
-  {
-    slug: "sahana-tripways",
-    title: "Sahana Tripways",
-    client: "Sahana Tripways",
-    sector: "Mobility & Chauffeur Car Rentals",
-    liveUrl: "https://sahana-travels.vercel.app/",
-    statusNote: "Live production platform — web application and booking workflow.",
-    summary:
-      "Chauffeur-driven car rental and taxi booking web platform featuring structured trip-format selection, fleet showcase, and instant dispatch enquiry workflows.",
-    heroImage: "/assets/portfolio/sahana-tripways.png",
-    imageType: "Delivered product visual",
-    servicesProvided: [
-      "Web Application Development",
-      "Booking & Dispatch UX Design",
-      "Mobile-First Responsive Engineering",
-    ],
-    challenge:
-      "Customers booking local rides, airport transfers, corporate travel, or outstation family trips need a clear trip-format selector, transparent vehicle options, and immediate dispatch confirmation from mobile and desktop devices.",
-    scope: [
-      "Responsive web platform architecture and UI implementation",
-      "Multi-format trip booking flow (Local, Outstation, One-Way, Round Trip, Airport, Corporate)",
-      "Fleet showcase covering hatchbacks, sedans, MPVs, and group coaches",
-      "Direct dispatch desk and WhatsApp customer contact integration",
-    ],
-    solution:
-      "We engineered a fast, conversion-focused web platform with an interactive trip-format booking widget right above the fold, clear fleet categorization, and frictionless dispatch channels.",
-    architecture: [
-      "Modern responsive web frontend optimized for mobile booking speed",
-      "Structured trip-format form validation for pickup/drop-off, dates, and passenger counts",
-      "Direct dispatch telephone and WhatsApp integration for rapid operator response",
-    ],
-    technologies: ["Next.js", "React", "Responsive UI", "Technical SEO"],
-    outcomes: [
-      "Launched live car rental and chauffeur booking platform at sahana-travels.vercel.app",
-      "Streamlined customer trip enquiries across local, airport, corporate, and outstation formats",
-    ],
-  },
 ];
 
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {

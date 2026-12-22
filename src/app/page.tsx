@@ -163,34 +163,39 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-10 lg:grid-cols-2">
+          <div className="mt-10 space-y-12">
             {caseStudies.map((study) => (
-              <article key={study.slug} className="flex flex-col">
-                <Link
-                  href={`/portfolio/${study.slug}`}
-                  className="media-hover-zoom relative block aspect-[16/10] overflow-hidden border border-slate-200 bg-white"
-                >
-                  <Image
-                    src={study.heroImage}
-                    alt={`${study.title} live platform`}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                  />
-                </Link>
-                <div className="mt-5">
+              <article key={study.slug} className="grid-12 items-center">
+                <div className="col-span-4 md:col-span-8 lg:col-span-7">
+                  <Link
+                    href={`/portfolio/${study.slug}`}
+                    className="media-hover-zoom relative block aspect-[16/10] overflow-hidden border border-slate-200 bg-white"
+                  >
+                    <Image
+                      src={study.heroImage}
+                      alt={`${study.title} live platform`}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                    />
+                  </Link>
+                </div>
+                <div className="col-span-4 md:col-span-8 lg:col-span-5">
                   <p className="text-xs font-medium text-slate-500">
                     {study.client} · {study.sector}
                   </p>
-                  <h3 className="mt-1 text-2xl font-bold text-[#071C39]">
+                  <h3 className="mt-1.5 text-2xl font-bold text-[#071C39] sm:text-3xl">
                     <Link href={`/portfolio/${study.slug}`} className="hover:text-[#1456D9]">
                       {study.title}
                     </Link>
                   </h3>
-                  <p className="mt-2.5 text-sm leading-6 text-slate-600">{study.summary}</p>
+                  <p className="mt-3 text-base leading-7 text-slate-600">{study.summary}</p>
+                  <p className="mt-3 text-xs text-slate-500">
+                    {study.servicesProvided.join(" · ")}
+                  </p>
                   <Link
                     href={`/portfolio/${study.slug}`}
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1456D9] hover:underline"
+                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1456D9] hover:underline"
                   >
                     Read case study <ArrowRight size={14} aria-hidden="true" />
                   </Link>

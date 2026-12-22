@@ -113,11 +113,6 @@ export const megaNavigation: NavGroup[] = [
             href: "/portfolio/anb-group-travel",
             description: "Android and web platform for ANB Invest Group LLP",
           },
-          {
-            label: "Sahana Tripways",
-            href: "/portfolio/sahana-tripways",
-            description: "Digital booking and operations platform",
-          },
         ],
       },
       {

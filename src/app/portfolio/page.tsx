@@ -8,7 +8,7 @@ import { caseStudies } from "@/data/portfolio";
 
 export const metadata = createPageMetadata(
   "Portfolio & Case Studies",
-  "Live client platforms delivered by RV IT Consulting, including ANB Group Travel and Sahana Tripways.",
+  "Live client platforms delivered by RV IT Consulting, including ANB Group Travel for ANB Invest Group LLP.",
   "/portfolio",
 );
 
