@@ -88,7 +88,7 @@ export default function Navbar() {
                   aria-expanded={isOpen}
                   aria-controls={`mega-${group.id}`}
                   onClick={() => setActiveMenu(isOpen ? null : group.id)}
-                  className={`inline-flex items-center gap-1.5 rounded px-3.5 py-2 text-sm font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded px-3.5 py-2 text-[15px] font-semibold transition-colors ${
                     isOpen || isActive
                       ? "bg-[#F1F5F9] text-[#1456D9]"
                       : "text-[#172B4D] hover:bg-slate-50 hover:text-[#1456D9]"
@@ -109,7 +109,7 @@ export default function Navbar() {
         <div className="hidden items-center gap-3 lg:flex">
           <Link
             href="/careers"
-            className="rounded px-3 py-2 text-sm font-semibold text-[#172B4D] hover:text-[#1456D9]"
+            className="rounded px-3 py-2 text-[15px] font-semibold text-[#172B4D] hover:text-[#1456D9]"
           >
             Careers
           </Link>
