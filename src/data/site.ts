@@ -306,7 +306,7 @@ export const deliveryMethodology = [
 
 export const globalRegions = [
   { region: "North America", markets: "United States (New York, Los Angeles, San Jose, Chicago, Houston), Canada, Mexico" },
-  { region: "Europe", markets: "United Kingdom, France, Germany, Denmark, Netherlands, Portugal, Austria, Luxembourg, Finland" },
+  { region: "Europe", markets: "Scotland, United Kingdom, Finland, Luxembourg, France, Germany, Denmark, Netherlands, Portugal, Austria" },
   { region: "India", markets: "Bangalore, Mumbai, Chennai, Pune" },
   { region: "Middle East", markets: "UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Turkey, Egypt" },
   { region: "Asia Pacific & Africa", markets: "Singapore, Hong Kong, Nigeria, Ghana, South Africa" },

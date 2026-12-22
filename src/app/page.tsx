@@ -40,6 +40,14 @@ export default function HomePage() {
                   Explore our work
                 </Link>
               </div>
+              <div className="mt-10 border-t border-slate-200 pt-5">
+                <p className="text-xs font-medium text-slate-500">
+                  Serving technology and staffing clients across
+                </p>
+                <p className="mt-1.5 text-sm font-semibold tracking-wide text-[#071C39]">
+                  USA &nbsp;·&nbsp; Finland &nbsp;·&nbsp; Luxembourg &nbsp;·&nbsp; Canada &nbsp;·&nbsp; Scotland
+                </p>
+              </div>
             </div>
 
             <div className="col-span-4 md:col-span-8 lg:col-span-6">
@@ -70,10 +78,11 @@ export default function HomePage() {
             <div className="col-span-4 space-y-4 md:col-span-8 lg:col-span-7">
               <p className="text-base leading-7 text-slate-700 sm:text-lg">
                 RV IT Consulting works with organizations across the{" "}
-                <strong className="font-semibold text-[#071C39]">United States</strong>,{" "}
-                <strong className="font-semibold text-[#071C39]">Canada</strong>,{" "}
-                <strong className="font-semibold text-[#071C39]">Finland</strong>, and{" "}
-                <strong className="font-semibold text-[#071C39]">Luxembourg</strong>—as well as
+                <strong className="font-semibold text-[#071C39]">USA</strong>,{" "}
+                <strong className="font-semibold text-[#071C39]">Finland</strong>,{" "}
+                <strong className="font-semibold text-[#071C39]">Luxembourg</strong>,{" "}
+                <strong className="font-semibold text-[#071C39]">Canada</strong>, and{" "}
+                <strong className="font-semibold text-[#071C39]">Scotland</strong>—as well as
                 India and the wider European and Middle Eastern markets—to build web and mobile
                 applications, modernize cloud and data systems, and deliver specialized USA IT
                 staffing.
@@ -268,7 +277,7 @@ export default function HomePage() {
                 USA IT staffing, dedicated teams, and daily project support.
               </h2>
               <p className="mt-4 text-base leading-7 text-slate-300">
-                We connect employers in the United States, Canada, Finland, and Luxembourg with
+                We connect employers in the USA, Finland, Luxembourg, Canada, and Scotland with
                 vetted software, cloud, data, and enterprise platform engineers—alongside embedded
                 squads and structured 4-hour or 8-hour project support.
               </p>
@@ -276,7 +285,7 @@ export default function HomePage() {
               <div className="mt-6 border-t border-white/15 pt-5">
                 <p className="text-xs font-medium text-blue-300">Primary Staffing &amp; Delivery Markets</p>
                 <p className="mt-1.5 text-sm font-semibold tracking-wide text-white">
-                  United States (USA Staffing) &nbsp;·&nbsp; Canada &nbsp;·&nbsp; Finland &nbsp;·&nbsp; Luxembourg
+                  USA &nbsp;·&nbsp; Finland &nbsp;·&nbsp; Luxembourg &nbsp;·&nbsp; Canada &nbsp;·&nbsp; Scotland
                 </p>
               </div>
 
