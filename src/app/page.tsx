@@ -69,13 +69,18 @@ export default function HomePage() {
             </div>
             <div className="col-span-4 space-y-4 md:col-span-8 lg:col-span-7">
               <p className="text-base leading-7 text-slate-700 sm:text-lg">
-                RV IT Consulting works with organizations across North America, Europe, India, and
-                the Middle East to build web and mobile applications, modernize cloud and data
-                systems, and place experienced technology specialists.
+                RV IT Consulting works with organizations across the{" "}
+                <strong className="font-semibold text-[#071C39]">United States</strong>,{" "}
+                <strong className="font-semibold text-[#071C39]">Canada</strong>,{" "}
+                <strong className="font-semibold text-[#071C39]">Finland</strong>, and{" "}
+                <strong className="font-semibold text-[#071C39]">Luxembourg</strong>—as well as
+                India and the wider European and Middle Eastern markets—to build web and mobile
+                applications, modernize cloud and data systems, and deliver specialized USA IT
+                staffing.
               </p>
               <p className="text-base leading-7 text-slate-600">
-                Clients work with us directly—either through scoped software projects, daily
-                4-hour or 8-hour technical support, dedicated engineering squads, or targeted IT
+                Clients engage us directly through scoped software projects, daily 4-hour or
+                8-hour technical support, dedicated engineering squads, or targeted technology
                 recruitment.
               </p>
               <div className="flex flex-wrap gap-6 pt-2">
@@ -237,19 +242,27 @@ export default function HomePage() {
           <div className="grid-12 items-center">
             <div className="col-span-4 md:col-span-8 lg:col-span-6">
               <h2 className="text-3xl font-bold !text-white sm:text-4xl">
-                Technology staffing, dedicated teams, and daily project support.
+                USA IT staffing, dedicated teams, and daily project support.
               </h2>
               <p className="mt-4 text-base leading-7 text-slate-300">
-                When you need experienced engineers without a six-month hiring cycle, we provide
-                vetted contract and permanent talent, embedded squads, or structured 4-hour and
-                8-hour project support.
+                We connect employers in the United States, Canada, Finland, and Luxembourg with
+                vetted software, cloud, data, and enterprise platform engineers—alongside embedded
+                squads and structured 4-hour or 8-hour project support.
               </p>
 
-              <div className="mt-8 grid gap-6 border-t border-white/15 pt-8 sm:grid-cols-2">
+              <div className="mt-6 border-t border-white/15 pt-5">
+                <p className="text-xs font-medium text-blue-300">Primary Staffing &amp; Delivery Markets</p>
+                <p className="mt-1.5 text-sm font-semibold tracking-wide text-white">
+                  United States (USA Staffing) &nbsp;·&nbsp; Canada &nbsp;·&nbsp; Finland &nbsp;·&nbsp; Luxembourg
+                </p>
+              </div>
+
+              <div className="mt-6 grid gap-6 border-t border-white/15 pt-6 sm:grid-cols-2">
                 <div>
                   <h3 className="text-base font-bold !text-white">For Employers</h3>
                   <p className="mt-1.5 text-sm leading-6 text-slate-300">
-                    Direct IT staffing, dedicated engineering teams, and daily project support.
+                    USA IT staffing, international contract &amp; permanent hiring, dedicated teams,
+                    and project support.
                   </p>
                   <div className="mt-3 flex flex-wrap gap-4">
                     <Link
