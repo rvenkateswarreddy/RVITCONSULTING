@@ -102,11 +102,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Technology Capabilities — Clean Editorial Index */}
+      {/* 3. Technology Capabilities — Balanced Sticky Split + 2-Column Index */}
       <section className="section-pad border-b border-slate-200 bg-white">
         <div className="site-container">
           <div className="grid-12 items-start">
-            <div className="col-span-4 md:col-span-8 lg:col-span-4">
+            <div className="col-span-4 md:col-span-8 lg:col-span-4 lg:sticky lg:top-28">
               <h2 className="text-3xl font-bold text-[#071C39]">What we build and support</h2>
               <p className="mt-3 text-base leading-7 text-slate-600">
                 Focused engineering practices covering application development, cloud
@@ -116,27 +116,45 @@ export default function HomePage() {
                 href="/services"
                 className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1456D9] hover:underline"
               >
-                All services <ArrowRight size={15} aria-hidden="true" />
+                Explore all services <ArrowRight size={15} aria-hidden="true" />
               </Link>
+              <div className="mt-8 hidden overflow-hidden bg-slate-100 lg:block">
+                <div className="relative aspect-[4/3]">
+                  <Image
+                    src="/assets/media/services-developers.jpg"
+                    alt="Software engineers collaborating on architecture and code"
+                    fill
+                    className="object-cover"
+                    sizes="33vw"
+                  />
+                </div>
+              </div>
             </div>
 
             <div className="col-span-4 md:col-span-8 lg:col-span-8">
-              <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
+              <div className="grid border-t border-l border-slate-200 sm:grid-cols-2">
                 {servicesData.map((service) => (
                   <Link
                     key={service.slug}
                     href={`/services/${service.slug}`}
-                    className="group grid gap-2 py-5 transition-colors hover:bg-slate-50 sm:grid-cols-[240px_1fr_auto] sm:items-center sm:gap-6 sm:px-3"
+                    className="group flex flex-col justify-between border-r border-b border-slate-200 bg-white p-6 transition-colors hover:bg-[#F1F5F9]"
                   >
-                    <span className="text-base font-bold text-[#071C39] group-hover:text-[#1456D9]">
-                      {service.title}
-                    </span>
-                    <span className="text-sm leading-6 text-slate-600">{service.tagline}</span>
-                    <ArrowUpRight
-                      size={16}
-                      className="hidden shrink-0 text-slate-400 group-hover:text-[#1456D9] sm:block"
-                      aria-hidden="true"
-                    />
+                    <div>
+                      <div className="flex items-start justify-between gap-3">
+                        <h3 className="text-lg font-bold text-[#071C39] group-hover:text-[#1456D9]">
+                          {service.title}
+                        </h3>
+                        <ArrowUpRight
+                          size={16}
+                          className="mt-1 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1456D9]"
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <p className="mt-2 text-sm leading-6 text-slate-600">{service.tagline}</p>
+                    </div>
+                    <p className="mt-4 text-xs font-medium text-slate-500">
+                      {service.technologies.slice(0, 4).join(" · ")}
+                    </p>
                   </Link>
                 ))}
               </div>
