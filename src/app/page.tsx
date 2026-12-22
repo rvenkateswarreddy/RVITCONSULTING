@@ -24,10 +24,10 @@ export default function HomePage() {
         <div className="site-container py-14 md:py-20 lg:py-24">
           <div className="grid-12 items-center">
             <div className="col-span-4 md:col-span-8 lg:col-span-6">
-              <h1 className="text-4xl font-bold leading-[1.1] text-[#071C39] sm:text-5xl lg:text-[3.65rem]">
+              <h1 className="text-4xl font-bold leading-[1.12] text-[#071C39] sm:text-5xl lg:text-[3.25rem]">
                 Engineering technology. Delivering business value.
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600 sm:text-xl">
+              <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
                 We design, build and support digital platforms while connecting businesses with the
                 technology talent they need.
               </p>
@@ -41,10 +41,10 @@ export default function HomePage() {
                 </Link>
               </div>
               <div className="mt-10 border-t border-slate-200 pt-5">
-                <p className="text-sm font-medium text-slate-500">
+                <p className="text-xs font-medium text-slate-500">
                   Serving technology and staffing clients across
                 </p>
-                <p className="mt-1.5 text-base font-semibold tracking-wide text-[#071C39]">
+                <p className="mt-1.5 text-lg font-bold tracking-wide text-[#071C39] sm:text-xl">
                   USA &nbsp;·&nbsp; Finland &nbsp;·&nbsp; Luxembourg &nbsp;·&nbsp; Canada &nbsp;·&nbsp; Scotland
                 </p>
               </div>
