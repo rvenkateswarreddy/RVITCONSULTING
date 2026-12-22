@@ -208,16 +208,20 @@ export const megaNavigation: NavGroup[] = [
             description: "18-week hands-on curriculum with LangGraph & MCP",
           },
           {
-            label: "Cloud & DevOps Enablement",
-            href: "/corporate-trainings/cloud-and-devops-enablement",
+            label: "Salesforce & Workday",
+            href: "/corporate-trainings/salesforce-platform",
           },
           {
-            label: "Data Science & Power BI",
-            href: "/corporate-trainings/data-science-and-analytics",
+            label: ".NET Full Stack & Python",
+            href: "/corporate-trainings/dotnet-full-stack-development",
           },
           {
-            label: "Full Stack Engineering",
-            href: "/corporate-trainings/full-stack-engineering",
+            label: "Azure, AI & ML",
+            href: "/corporate-trainings/azure-cloud-and-devops",
+          },
+          {
+            label: "Power BI & SAS Clinical",
+            href: "/corporate-trainings/sas-clinical",
           },
         ],
       },
