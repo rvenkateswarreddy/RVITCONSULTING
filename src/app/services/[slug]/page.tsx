@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { createPageMetadata } from "@/app/seo";
 import { getServiceBySlug, servicesData } from "@/data/services";
 import PageHero from "@/app/components/PageHero";
@@ -34,7 +34,7 @@ export default async function ServiceDetailPage({
   return (
     <div>
       <PageHero
-        eyebrow={service.category}
+        context={service.category}
         title={service.title}
         description={service.summary}
         primaryCta={{
@@ -49,57 +49,44 @@ export default async function ServiceDetailPage({
         <div className="site-container">
           <Link
             href="/services"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1456D9] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1456D9] hover:underline"
           >
             <ArrowLeft size={15} aria-hidden="true" />
-            Back to services overview
+            All services
           </Link>
 
           <div className="grid-12 mt-8 items-start">
             <div className="col-span-4 space-y-10 md:col-span-8 lg:col-span-8">
               <div>
-                <h2 className="text-2xl font-bold text-[#071C39]">Challenges We Address</h2>
-                <ul className="mt-4 space-y-3">
+                <h2 className="text-2xl font-bold text-[#071C39]">Problems we help solve</h2>
+                <ul className="mt-4 space-y-2.5 text-base leading-7 text-slate-700">
                   {service.challenges.map((challenge) => (
-                    <li key={challenge} className="flex items-start gap-2.5 text-slate-700">
-                      <CheckCircle2
-                        size={18}
-                        className="mt-1 shrink-0 text-[#1456D9]"
-                        aria-hidden="true"
-                      />
+                    <li key={challenge} className="flex items-start gap-2.5">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-[#1456D9]" aria-hidden="true" />
                       <span>{challenge}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div>
-                <h2 className="text-2xl font-bold text-[#071C39]">Core Capabilities</h2>
-                <div className="mt-4 grid gap-4">
+              <div className="border-t border-slate-200 pt-8">
+                <h2 className="text-2xl font-bold text-[#071C39]">What we deliver</h2>
+                <div className="mt-5 divide-y divide-slate-200 border-y border-slate-200">
                   {service.capabilities.map((cap) => (
-                    <div
-                      key={cap.title}
-                      className="rounded border border-slate-200 bg-[#F1F5F9] p-5"
-                    >
+                    <div key={cap.title} className="py-5">
                       <h3 className="text-lg font-bold text-[#071C39]">{cap.title}</h3>
-                      <p className="mt-1.5 text-sm leading-6 text-slate-600">
-                        {cap.description}
-                      </p>
+                      <p className="mt-1.5 text-sm leading-6 text-slate-600">{cap.description}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div>
-                <h2 className="text-2xl font-bold text-[#071C39]">Expected Outcomes</h2>
-                <ul className="mt-4 space-y-2.5">
+              <div className="border-t border-slate-200 pt-8">
+                <h2 className="text-2xl font-bold text-[#071C39]">Practical outcomes</h2>
+                <ul className="mt-4 space-y-2.5 text-base leading-7 text-slate-700">
                   {service.outcomes.map((outcome) => (
-                    <li key={outcome} className="flex items-start gap-2.5 text-slate-700">
-                      <CheckCircle2
-                        size={18}
-                        className="mt-1 shrink-0 text-emerald-600"
-                        aria-hidden="true"
-                      />
+                    <li key={outcome} className="flex items-start gap-2.5">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-[#071C39]" aria-hidden="true" />
                       <span>{outcome}</span>
                     </li>
                   ))}
@@ -107,34 +94,25 @@ export default async function ServiceDetailPage({
               </div>
             </div>
 
-            <aside className="col-span-4 space-y-6 md:col-span-8 lg:col-span-4">
-              <div className="rounded border border-slate-200 bg-[#F1F5F9] p-6">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#071C39]">
-                  Technologies &amp; Tooling
-                </h3>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {service.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#172B4D]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+            <aside className="col-span-4 space-y-8 border-t border-slate-200 pt-8 md:col-span-8 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+              <div>
+                <h3 className="text-sm font-bold text-[#071C39]">Technologies</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  {service.technologies.join(" · ")}
+                </p>
               </div>
 
-              <div className="rounded border border-slate-200 bg-[#071C39] p-6 text-white">
-                <h3 className="text-lg font-bold !text-white">Need dedicated support?</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-300">
-                  Explore 4-hour, 8-hour, or dedicated team engagement options tailored to{" "}
-                  {service.title.toLowerCase()}.
+              <div className="border-t border-slate-200 pt-6">
+                <h3 className="text-base font-bold text-[#071C39]">Engagement options</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  Available as scoped project delivery, 4-hour or 8-hour project support, or a
+                  dedicated engineering team.
                 </p>
                 <Link
                   href={`/contact?service=${service.slug}`}
-                  className="btn-light mt-5 w-full"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1456D9] hover:underline"
                 >
-                  Request consultation <ArrowRight size={15} aria-hidden="true" />
+                  Request a consultation <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </div>
             </aside>

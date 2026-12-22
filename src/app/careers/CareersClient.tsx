@@ -38,29 +38,27 @@ export default function CareersClient() {
   return (
     <div>
       {/* Section 1: Genuine Active Vacancies */}
-      <section className="section-pad border-b border-slate-200 bg-white">
+      <section className="section-pad border-b border-slate-200 bg-[#F1F5F9]">
         <div className="site-container">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="eyebrow">Active Vacancies</p>
-              <h2 className="mt-3 text-3xl font-bold text-[#071C39]">
+              <h2 className="text-3xl font-bold text-[#071C39]">
                 Currently open positions ({filteredVacancies.length})
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate-600">
-                These roles represent active client and internal requirements. Select any role to
-                view full details and apply directly.
+                Active client and internal requirements. Select any role to view responsibilities
+                and apply directly.
               </p>
             </div>
             <Link
               href="#talent-registration"
-              className="text-sm font-bold text-[#1456D9] hover:underline"
+              className="text-sm font-semibold text-[#1456D9] hover:underline"
             >
-              Don&apos;t see a match? Register in our Talent Network →
+              General talent registration →
             </Link>
           </div>
 
-          {/* Search & Filter */}
-          <div className="mt-8 grid gap-4 rounded border border-slate-200 bg-[#F1F5F9] p-4 md:grid-cols-[1fr_260px]">
+          <div className="mt-8 grid gap-4 border border-slate-200 bg-white p-4 md:grid-cols-[1fr_260px]">
             <div className="relative">
               <label htmlFor="vacancy-search" className="sr-only">
                 Search open vacancies
@@ -99,8 +97,7 @@ export default function CareersClient() {
             </div>
           </div>
 
-          {/* Vacancy List */}
-          <div className="mt-6 divide-y divide-slate-200 rounded border border-slate-200 bg-white">
+          <div className="mt-6 divide-y divide-slate-200 border border-slate-200 bg-white">
             {filteredVacancies.length === 0 ? (
               <div className="p-8 text-center">
                 <p className="font-semibold text-[#071C39]">
@@ -118,15 +115,9 @@ export default function CareersClient() {
                   className="flex flex-col justify-between gap-4 p-6 transition-colors hover:bg-slate-50 md:flex-row md:items-center"
                 >
                   <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="font-mono font-semibold text-slate-500">{vacancy.id}</span>
-                      <span className="rounded bg-[#EEF4FF] px-2 py-0.5 font-semibold text-[#1456D9]">
-                        {vacancy.department}
-                      </span>
-                      <span className="rounded border border-slate-200 px-2 py-0.5 font-medium text-slate-600">
-                        {vacancy.engagementType}
-                      </span>
-                    </div>
+                    <p className="text-xs font-medium text-slate-500">
+                      {vacancy.id} · {vacancy.department} · {vacancy.engagementType}
+                    </p>
                     <h3 className="text-xl font-bold text-[#071C39]">
                       <Link href={`/careers/${vacancy.slug}`} className="hover:text-[#1456D9]">
                         {vacancy.title}
@@ -166,26 +157,20 @@ export default function CareersClient() {
         </div>
       </section>
 
-      {/* Section 2: General Talent Registration (Clearly Separated) */}
-      <section id="talent-registration" className="section-pad scroll-mt-24 bg-[#F1F5F9]">
+      {/* Section 2: General Talent Registration */}
+      <section id="talent-registration" className="section-pad scroll-mt-24 bg-white">
         <div className="site-container">
           <div className="grid-12 items-start">
             <div className="col-span-4 md:col-span-8 lg:col-span-5">
-              <p className="eyebrow">General Talent Registration</p>
-              <h2 className="mt-3 text-3xl font-bold text-[#071C39]">
-                Join our specialist talent network.
-              </h2>
+              <h2 className="text-3xl font-bold text-[#071C39]">General talent registration</h2>
               <p className="mt-4 text-base leading-7 text-slate-600">
                 Not applying to a specific open vacancy above? Register your resume for upcoming
                 consulting, contract, and client placement requirements across our core domains.
               </p>
 
-              <div className="mt-6 space-y-4">
+              <div className="mt-6 divide-y divide-slate-200 border-t border-slate-200">
                 {talentNetworkDomains.map((domain) => (
-                  <div
-                    key={domain.title}
-                    className="rounded border border-slate-200 bg-white p-4"
-                  >
+                  <div key={domain.title} className="py-4">
                     <h3 className="text-sm font-bold text-[#071C39]">{domain.title}</h3>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {domain.roles.map((role) => (
@@ -193,7 +178,7 @@ export default function CareersClient() {
                           key={role}
                           type="button"
                           onClick={() => setSelectedTalentRole(role)}
-                          className={`rounded border px-2 py-1 text-xs font-medium transition-colors ${
+                          className={`border px-2 py-1 text-xs font-medium transition-colors ${
                             selectedTalentRole === role
                               ? "border-[#1456D9] bg-[#1456D9] text-white"
                               : "border-slate-200 bg-[#F1F5F9] text-[#172B4D] hover:border-[#1456D9]"
@@ -209,12 +194,12 @@ export default function CareersClient() {
             </div>
 
             <div className="col-span-4 md:col-span-8 lg:col-span-7">
-              <div className="rounded border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+              <div className="border border-slate-200 bg-[#F1F5F9] p-6 md:p-8">
                 <h3 className="text-2xl font-bold text-[#071C39]">
-                  General Talent Profile Submission
+                  Submit your profile to our talent network
                 </h3>
                 <p className="mt-1.5 text-sm text-slate-600">
-                  Submit your resume to be considered for future roles matching your primary domain.
+                  Select your primary skill area and upload your resume (PDF, DOC, or DOCX).
                 </p>
                 <div className="mt-6">
                   <CareerApplicationForm

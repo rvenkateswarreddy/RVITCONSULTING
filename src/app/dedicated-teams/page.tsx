@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Layers, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { createPageMetadata } from "../seo";
 import PageHero from "../components/PageHero";
 import ConsultationCTA from "../components/ConsultationCTA";
@@ -14,59 +14,65 @@ export default function DedicatedTeamsPage() {
   return (
     <div>
       <PageHero
-        eyebrow="Dedicated Engineering Teams"
-        title="Cross-functional delivery squads integrated into your engineering culture."
-        description="When your roadmap demands sustained velocity, we assemble and manage dedicated engineers, QA specialists, and cloud architects aligned to your tooling and sprint cadence."
+        title="Cross-functional engineering squads integrated into your workflow."
+        description="When your roadmap demands sustained velocity, we assemble dedicated engineers, QA specialists, and cloud architects aligned to your tooling and sprint cadence."
         primaryCta={{ label: "Discuss a dedicated team", href: "/contact?service=dedicated-teams" }}
         secondaryCta={{ label: "Compare project support", href: "/project-support" }}
         image={{
           src: "/assets/media/home-delivery-team.jpg",
           alt: "Dedicated software engineering team in a sprint planning session",
         }}
+        surface="white"
       />
 
-      <section className="section-pad bg-white">
+      <section className="section-pad bg-[#F1F5F9]">
         <div className="site-container">
-          <div className="grid gap-8 lg:grid-cols-3">
-            {[
-              {
-                icon: Users,
-                title: "Integrated Sprint Cadence",
-                body: "Your squad operates inside your Git repositories, Jira/Linear boards, CI/CD pipelines, and daily standups.",
-              },
-              {
-                icon: Layers,
-                title: "Balanced Role Composition",
-                body: "Combine backend, frontend, mobile, QA automation, and DevOps capabilities matched to each release phase.",
-              },
-              {
-                icon: CheckCircle2,
-                title: "Long-Term Continuity",
-                body: "Retain institutional knowledge, architectural documentation, and predictable monthly capacity.",
-              },
-            ].map(({ icon: Icon, title, body }) => (
-              <div key={title} className="rounded border border-slate-200 bg-[#F1F5F9] p-6">
-                <Icon size={22} className="text-[#1456D9]" aria-hidden="true" />
-                <h2 className="mt-4 text-xl font-bold text-[#071C39]">{title}</h2>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{body}</p>
-              </div>
-            ))}
+          <div className="grid-12 items-start">
+            <div className="col-span-4 md:col-span-8 lg:col-span-5">
+              <h2 className="text-2xl font-bold text-[#071C39] sm:text-3xl">
+                How dedicated teams operate
+              </h2>
+              <p className="mt-3 text-base leading-7 text-slate-600">
+                Squads work directly inside your repositories, issue trackers, and CI/CD pipelines
+                so architectural knowledge stays with your organization.
+              </p>
+            </div>
+
+            <div className="col-span-4 divide-y divide-slate-200 border-y border-slate-200 bg-white md:col-span-8 lg:col-span-7">
+              {[
+                [
+                  "Integrated sprint cadence",
+                  "Engineers participate in your standups, backlog grooming, and release reviews.",
+                ],
+                [
+                  "Balanced role composition",
+                  "Combine backend, frontend, mobile, QA automation, and DevOps specialists as needed.",
+                ],
+                [
+                  "Long-term continuity",
+                  "Retain institutional context, documentation, and predictable monthly capacity.",
+                ],
+              ].map(([title, body]) => (
+                <div key={title} className="p-6">
+                  <h3 className="text-lg font-bold text-[#071C39]">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-6 text-slate-600">{body}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="mt-12 rounded border border-slate-200 bg-[#071C39] p-8 text-white md:p-10">
-            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-              <div>
-                <h2 className="text-2xl font-bold !text-white">
-                  Looking to hire permanent or contract individuals instead?
-                </h2>
-                <p className="mt-2 text-sm text-slate-300">
-                  Explore our IT Staffing &amp; Recruitment services for direct employer hiring.
-                </p>
-              </div>
-              <Link href="/staffing" className="btn-light shrink-0">
-                IT Staffing &amp; Recruitment <ArrowRight size={15} aria-hidden="true" />
-              </Link>
+          <div className="mt-12 flex flex-col justify-between gap-6 border-t border-slate-300 pt-10 lg:flex-row lg:items-center">
+            <div>
+              <h2 className="text-xl font-bold text-[#071C39]">
+                Looking to hire permanent or contract individuals instead?
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">
+                Explore our IT Staffing &amp; Recruitment services for direct employer hiring.
+              </p>
             </div>
+            <Link href="/staffing" className="btn-primary shrink-0">
+              IT Staffing &amp; Recruitment <ArrowRight size={15} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

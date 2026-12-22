@@ -15,37 +15,35 @@ export default function InsightsPage() {
   return (
     <div>
       <PageHero
-        eyebrow="Technical Insights"
         title="Engineering notes from active delivery."
         description="Practical perspectives on cloud architecture, generative AI evaluation, and software delivery continuity."
+        surface="white"
       />
 
-      <section className="section-pad bg-white">
-        <div className="site-container grid gap-6 lg:grid-cols-3">
+      <section className="section-pad bg-[#F1F5F9]">
+        <div className="site-container divide-y divide-slate-200 border-y border-slate-200 bg-white">
           {insightsData.map((article) => (
             <article
               key={article.slug}
-              className="flex flex-col justify-between rounded border border-slate-200 bg-[#F1F5F9] p-6"
+              className="flex flex-col justify-between gap-4 p-6 md:flex-row md:items-center md:p-8"
             >
-              <div>
-                <div className="flex items-center justify-between text-xs text-slate-500">
-                  <span className="font-bold uppercase tracking-wider text-[#1456D9]">
-                    {article.category}
-                  </span>
-                  <span>{article.readTime}</span>
-                </div>
-                <h2 className="mt-3 text-xl font-bold text-[#071C39]">{article.title}</h2>
-                <p className="mt-2.5 text-sm leading-6 text-slate-600">{article.summary}</p>
+              <div className="max-w-2xl">
+                <p className="text-xs font-medium text-slate-500">
+                  {article.category} · {article.publishedDate} · {article.readTime}
+                </p>
+                <h2 className="mt-1.5 text-xl font-bold text-[#071C39]">
+                  <Link href={`/insights/${article.slug}`} className="hover:text-[#1456D9]">
+                    {article.title}
+                  </Link>
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{article.summary}</p>
               </div>
-              <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-4 text-xs">
-                <span className="text-slate-500">{article.publishedDate}</span>
-                <Link
-                  href={`/insights/${article.slug}`}
-                  className="inline-flex items-center gap-1 font-bold text-[#1456D9] hover:underline"
-                >
-                  Read article <ArrowRight size={13} aria-hidden="true" />
-                </Link>
-              </div>
+              <Link
+                href={`/insights/${article.slug}`}
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#1456D9] hover:underline"
+              >
+                Read article <ArrowRight size={14} aria-hidden="true" />
+              </Link>
             </article>
           ))}
         </div>

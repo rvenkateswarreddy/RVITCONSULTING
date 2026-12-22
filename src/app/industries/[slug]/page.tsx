@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { createPageMetadata } from "@/app/seo";
 import { getIndustryBySlug, industriesData } from "@/data/industries";
 import PageHero from "@/app/components/PageHero";
@@ -38,7 +38,7 @@ export default async function IndustryDetailPage({
   return (
     <div>
       <PageHero
-        eyebrow={industry.label}
+        context="Industries"
         title={industry.title}
         description={industry.summary}
         primaryCta={{ label: "Discuss your industry", href: "/contact" }}
@@ -50,39 +50,31 @@ export default async function IndustryDetailPage({
         <div className="site-container">
           <Link
             href="/industries"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1456D9] hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1456D9] hover:underline"
           >
             <ArrowLeft size={15} aria-hidden="true" />
-            Back to industries
+            All industries
           </Link>
 
-          <div className="mt-8 grid gap-8 lg:grid-cols-2">
-            <div className="rounded border border-slate-200 bg-[#F1F5F9] p-7">
-              <h2 className="text-xl font-bold text-[#071C39]">Sector Challenges</h2>
-              <ul className="mt-4 space-y-3">
+          <div className="mt-8 grid gap-10 border-t border-slate-200 pt-8 lg:grid-cols-2">
+            <div>
+              <h2 className="text-xl font-bold text-[#071C39]">Sector challenges</h2>
+              <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-700">
                 {industry.challenges.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-slate-700">
-                    <CheckCircle2
-                      size={17}
-                      className="mt-0.5 shrink-0 text-[#1456D9]"
-                      aria-hidden="true"
-                    />
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#1456D9]" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded border border-slate-200 bg-[#F1F5F9] p-7">
-              <h2 className="text-xl font-bold text-[#071C39]">How RV IT Helps</h2>
-              <ul className="mt-4 space-y-3">
+            <div>
+              <h2 className="text-xl font-bold text-[#071C39]">How RV IT supports delivery</h2>
+              <ul className="mt-4 space-y-3 text-sm leading-6 text-slate-700">
                 {industry.solutions.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm leading-6 text-slate-700">
-                    <CheckCircle2
-                      size={17}
-                      className="mt-0.5 shrink-0 text-emerald-600"
-                      aria-hidden="true"
-                    />
+                  <li key={item} className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#071C39]" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}

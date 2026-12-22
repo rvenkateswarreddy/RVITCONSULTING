@@ -12,68 +12,6 @@ export default function ExperienceLayer() {
   const pathname = usePathname();
 
   useEffect(() => {
-    document.documentElement.classList.add("experience-ready");
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const revealItems = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-    let observer: IntersectionObserver | undefined;
-    let rafId = 0;
-
-    const revealVisibleOrPassed = () => {
-      const limit = window.innerHeight * 0.95;
-      for (const item of revealItems) {
-        if (!item.classList.contains("is-visible")) {
-          if (item.getBoundingClientRect().top < limit) {
-            item.classList.add("is-visible");
-            observer?.unobserve(item);
-          }
-        }
-      }
-    };
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      revealItems.forEach((item) => item.classList.add("is-visible"));
-    } else {
-      revealVisibleOrPassed();
-
-      observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer?.unobserve(entry.target);
-            }
-          });
-        },
-        { rootMargin: "0px 0px -6% 0px", threshold: 0.06 },
-      );
-
-      revealItems
-        .filter((item) => !item.classList.contains("is-visible"))
-        .forEach((item) => observer?.observe(item));
-
-      const onScrollReveal = () => {
-        if (rafId) return;
-        rafId = window.requestAnimationFrame(() => {
-          rafId = 0;
-          revealVisibleOrPassed();
-        });
-      };
-
-      window.addEventListener("scroll", onScrollReveal, { passive: true });
-      return () => {
-        observer?.disconnect();
-        window.removeEventListener("scroll", onScrollReveal);
-        if (rafId) window.cancelAnimationFrame(rafId);
-      };
-    }
-
-    return () => {
-      observer?.disconnect();
-    };
-  }, [pathname]);
-
-  useEffect(() => {
     const updateProgress = () => {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       const progress = scrollable > 0 ? Math.min(Math.max(window.scrollY / scrollable, 0), 1) : 0;

@@ -38,7 +38,7 @@ export default async function TrainingDetailPage({
   return (
     <div>
       <PageHero
-        eyebrow={`${program.category} · ${program.duration}`}
+        context={`${program.category} · ${program.duration}`}
         title={program.title}
         description={program.summary}
         primaryCta={{

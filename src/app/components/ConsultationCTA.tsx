@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
 
 interface ConsultationCTAProps {
-  eyebrow?: string;
   title?: string;
   description?: string;
   primaryLabel?: string;
@@ -12,9 +11,8 @@ interface ConsultationCTAProps {
 }
 
 export default function ConsultationCTA({
-  eyebrow = "Start a conversation",
-  title = "Discuss your technology roadmap, project support, or hiring needs.",
-  description = "Share your objectives with our consulting and delivery team. We respond within one business day with a focused discovery conversation.",
+  title = "Discuss your project, staffing, or support requirements.",
+  description = "Tell us what you are building or where you need additional engineering capacity. We respond within one business day.",
   primaryLabel = "Discuss your project",
   primaryHref = "/contact",
   secondaryLabel = "Explore our work",
@@ -23,15 +21,10 @@ export default function ConsultationCTA({
   return (
     <section className="border-t border-slate-200 bg-[#071C39] py-16 text-white md:py-20">
       <div className="site-container">
-        <div className="grid-12 items-center" data-reveal>
+        <div className="grid-12 items-center">
           <div className="col-span-4 md:col-span-8 lg:col-span-8">
-            <p className="eyebrow eyebrow--light">{eyebrow}</p>
-            <h2 className="mt-4 text-2xl font-bold !text-white sm:text-3xl lg:text-4xl">
-              {title}
-            </h2>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300">
-              {description}
-            </p>
+            <h2 className="text-2xl font-bold !text-white sm:text-3xl">{title}</h2>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-slate-300">{description}</p>
           </div>
           <div className="col-span-4 flex flex-col gap-3 md:col-span-8 lg:col-span-4 lg:items-end">
             <div className="flex flex-wrap gap-3">
@@ -48,7 +41,7 @@ export default function ConsultationCTA({
             </div>
             <a
               href="mailto:contact@rvit.co.in"
-              className="mt-2 inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white"
+              className="mt-1 inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white"
             >
               <Mail size={15} aria-hidden="true" />
               contact@rvit.co.in
