@@ -49,8 +49,8 @@ export const metadata: Metadata = {
   publisher: siteName,
   alternates: { canonical: "/" },
   icons: {
-    icon: "/assets/brand/rvit-mark.svg",
-    apple: "/assets/brand/rvit-mark.svg",
+    icon: "/assets/brand/rv-it-logo-mark.png",
+    apple: "/assets/brand/rv-it-logo-mark.png",
   },
   manifest: "/manifest.webmanifest",
   openGraph: {
@@ -94,7 +94,7 @@ const organizationSchema = {
   "@id": `${siteUrl}/#organization`,
   name: siteName,
   url: siteUrl,
-  logo: `${siteUrl}/assets/brand/rvit-logo.svg`,
+  logo: `${siteUrl}/assets/brand/rv-it-logo-mark.png`,
   image: `${siteUrl}${socialImage}`,
   email: siteEmail,
   description: defaultDescription,

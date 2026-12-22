@@ -12,9 +12,9 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#081B33",
     icons: [
       {
-        src: "/assets/brand/rvit-mark.svg",
-        sizes: "any",
-        type: "image/svg+xml",
+        src: "/assets/brand/rv-it-logo-mark.png",
+        sizes: "567x302",
+        type: "image/png",
       },
     ],
   };
