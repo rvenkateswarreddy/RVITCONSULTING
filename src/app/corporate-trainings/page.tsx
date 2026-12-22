@@ -1,195 +1,117 @@
 import Link from "next/link";
-import PageIntro from "../components/PageIntro";
-import GenAITraining from "../components/GenAITraining";
-import GenAITrainingBanner from "../components/GenAITrainingBanner";
 import Image from "next/image";
-import { ArrowRight, BookOpenCheck, CheckCircle, ChevronDown, GraduationCap, Users } from "lucide-react";
+import { ArrowRight, BookOpenCheck, Download } from "lucide-react";
 import { createPageMetadata } from "../seo";
+import PageHero from "../components/PageHero";
+import ConsultationCTA from "../components/ConsultationCTA";
+import { trainingProgramsData } from "@/data/training";
 
 export const metadata = createPageMetadata(
-  "Generative AI & Corporate Training",
-  "Build practical generative AI skills with RV IT. Explore role-based training in AI foundations, prompting, AI applications, and responsible adoption, alongside cloud, data, and engineering programs.",
+  "Corporate Technology Training",
+  "Applied corporate training programs in Generative AI, Cloud & DevOps, Data Science, Power BI, Full Stack Engineering, and Enterprise Platforms.",
   "/corporate-trainings",
 );
 
-const trainingPrograms = [
-  {
-    category: "AI, Data & Analytics",
-    programs: [
-      "Data Science",
-      "Generative AI (Gen AI)",
-      "Data Analyst",
-      "Data Engineer",
-      "Python for analytics",
-      "Power BI",
-      "Business intelligence and reporting",
-      "Data visualization",
-      "SQL and database fundamentals",
-      "Machine learning foundations",
-    ],
-  },
-  {
-    category: "Software Engineering",
-    programs: [
-      "Java Full Stack Development",
-      "Python development",
-      "Web Development",
-      "Frontend engineering",
-      "Backend API development",
-      "REST API design",
-      "Microservices fundamentals",
-      "Quality engineering and testing",
-      "Git and collaborative development",
-    ],
-  },
-  {
-    category: "Cloud, DevOps & Operations",
-    programs: [
-      "AWS Cloud",
-      "Azure DevOps",
-      "Cloud fundamentals",
-      "CI/CD pipelines",
-      "Infrastructure and deployment basics",
-      "Monitoring and production readiness",
-      "Agile delivery practices",
-      "Release management",
-    ],
-  },
-  {
-    category: "Enterprise Platforms",
-    programs: [
-      "ServiceNow",
-      "Workday",
-      "SAS (Clinical & Banking Domain)",
-      "ITSM process training",
-      "Workflow automation",
-      "Enterprise platform configuration",
-      "Clinical domain systems",
-      "Banking domain systems",
-    ],
-  },
-  {
-    category: "Mobile & Experience",
-    programs: [
-      "iOS Development",
-      "Android Development",
-      "Mobile application fundamentals",
-      "Responsive web experiences",
-      "UI engineering basics",
-      "Accessibility fundamentals",
-    ],
-  },
-  {
-    category: "Professional Delivery Skills",
-    programs: [
-      "Technical documentation",
-      "Project support readiness",
-      "Client communication",
-      "Interview preparation",
-      "Corporate onboarding programs",
-      "Team productivity and collaboration",
-    ],
-  },
-] as const;
-
-const formats = [
-  ["Team workshops", "Focused sessions for project teams that need practical upskilling around a defined technology or delivery challenge."],
-  ["Role-based academies", "Structured programs for developers, analysts, cloud engineers, QA, platform teams, and technical leads."],
-  ["Leadership enablement", "Technology briefings and decision workshops for managers who need clarity without unnecessary jargon."],
-] as const;
-
 export default function CorporateTrainingsPage() {
   return (
-    <div className="rv-interior rv-corporate-trainings">
-      <GenAITrainingBanner />
-      <PageIntro
-        title="Build the skills."
-        emphasis="Shape what’s next."
-        description="From generative AI to cloud and engineering: practical technology training shaped around your team’s roles, tools, and everyday work."
-        image="/assets/media/training-seminar.jpg"
-        action="Explore Generative AI training"
-        href="#generative-ai"
-        variant="split"
+    <div>
+      <PageHero
+        eyebrow="For Trainees & Engineering Teams"
+        title="Practical technology training built around real production workflows."
+        description="Equip engineering teams, analysts, and emerging professionals with hands-on capability in Python, Generative AI, Cloud & DevOps, Data Analytics, and Enterprise Platforms."
+        primaryCta={{ label: "Explore GenAI & Agentic AI", href: "/generative-ai-training" }}
+        secondaryCta={{ label: "Request team training", href: "/contact?service=corporate-trainings" }}
+        image={{
+          src: "/assets/media/training-seminar.jpg",
+          alt: "Technology professionals participating in a corporate training workshop",
+        }}
       />
 
-      <GenAITraining detailed />
-
-      <section className="editorial-section">
-        <div className="site-container scroll-story training-story">
-          <div className="scroll-story-media" data-reveal="left">
-            <Image src="/assets/media/training-seminar.jpg" alt="Professionals taking part in an instructor-led seminar" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
-            <p className="scroll-story-caption">Learning designed around the work waiting on Monday morning.</p>
-          </div>
-          <div className="scroll-story-copy">
-            <div className="story-intro" data-reveal="right">
-              <h2 className="section-title mt-5">Not classroom theory. Capability your team can apply.</h2>
-              <p>Every program is shaped around your audience, starting point, project goals, and technology stack.</p>
+      {/* Flagship GenAI Program Highlight */}
+      <section className="border-b border-slate-200 bg-[#071C39] py-14 text-white">
+        <div className="site-container">
+          <div className="grid-12 items-center">
+            <div className="col-span-4 md:col-span-8 lg:col-span-7">
+              <p className="eyebrow eyebrow--light">Flagship Program</p>
+              <h2 className="mt-3 text-3xl font-bold !text-white">
+                Python, GenAI &amp; Agentic AI Training (18 Weeks)
+              </h2>
+              <p className="mt-3 max-w-2xl text-base leading-7 text-slate-300">
+                Approximately 205 curriculum hours across eight modules and three industry-grade
+                capstones using LangChain, LangGraph, and Model Context Protocol (MCP).
+              </p>
+              <div className="mt-6 flex flex-wrap gap-4">
+                <Link href="/generative-ai-training" className="btn-light">
+                  View full syllabus <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+                <a
+                  href="/assets/training/rv-it-python-genai-agentic-ai-curriculum.pdf"
+                  download
+                  className="inline-flex items-center gap-2 rounded border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
+                >
+                  <Download size={15} aria-hidden="true" />
+                  Download curriculum (PDF)
+                </a>
+              </div>
             </div>
-            {formats.map(([title, body], index) => (
-              <article key={title} className="story-chapter" data-reveal="right">
-                <span>0{index + 1}</span><BookOpenCheck size={23} aria-hidden />
-                <h3>{title}</h3>
-                <p>{body}</p>
+            <div className="col-span-4 md:col-span-8 lg:col-span-5">
+              <div className="relative aspect-[16/10] overflow-hidden rounded border border-white/15 bg-slate-800">
+                <Image
+                  src="/assets/media/gen-ai-training-poster.webp"
+                  alt="RV IT Consulting Generative AI Training"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Program Catalogue */}
+      <section className="section-pad bg-white">
+        <div className="site-container">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Training Tracks</p>
+            <h2 className="mt-3 text-3xl font-bold text-[#071C39]">
+              Role-based academies and team workshops.
+            </h2>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {trainingProgramsData.map((program) => (
+              <article
+                key={program.slug}
+                className="flex flex-col justify-between rounded border border-slate-200 bg-[#F1F5F9] p-7"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-bold uppercase tracking-wider text-[#1456D9]">
+                      {program.category}
+                    </span>
+                    <span className="font-medium text-slate-500">{program.duration}</span>
+                  </div>
+                  <h3 className="mt-2.5 text-2xl font-bold text-[#071C39]">{program.title}</h3>
+                  <p className="mt-2.5 text-sm leading-6 text-slate-600">{program.summary}</p>
+                  <p className="mt-4 flex items-center gap-2 text-xs font-semibold text-slate-700">
+                    <BookOpenCheck size={15} className="text-[#1456D9]" aria-hidden="true" />
+                    {program.format}
+                  </p>
+                </div>
+                <Link
+                  href={`/corporate-trainings/${program.slug}`}
+                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-[#1456D9] hover:underline"
+                >
+                  View program details <ArrowRight size={15} aria-hidden="true" />
+                </Link>
               </article>
             ))}
-            <Link href="/contactus?service=corporate-trainings" className="story-link">
-              Plan a training program <ArrowRight size={17} aria-hidden />
-            </Link>
           </div>
         </div>
       </section>
 
-      <section id="programs" className="soft-section scroll-mt-24 py-24 md:py-28">
-        <div className="site-container">
-          <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
-            <div>
-              <h2 className="section-title mt-5">Training programs and technologies we can support.</h2>
-            </div>
-            <p className="max-w-2xl text-lg leading-8 text-slate-600">
-              Programs can be delivered as short enablement sessions, multi-day workshops,
-              or role-based learning paths depending on the team need.
-            </p>
-          </div>
-          <div className="learning-group-list mt-12">
-            {trainingPrograms.map((group, index) => (
-              <details key={group.category} name="training-programs" className="learning-group" data-reveal open={index === 0}>
-                <summary className="learning-group-heading">
-                  <span>
-                    <strong>{group.category}</strong>
-                    <small>{group.programs.length} learning topics</small>
-                  </span>
-                  <ChevronDown size={20} aria-hidden />
-                </summary>
-                <div className="learning-group-programs">
-                  {group.programs.map((program) => (
-                    <div key={program} className="flex items-start gap-3">
-                      <CheckCircle className="mt-0.5 shrink-0 text-blue-600" size={17} aria-hidden />
-                      <span className="text-sm font-bold leading-6 text-slate-700">{program}</span>
-                    </div>
-                  ))}
-                </div>
-              </details>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      <section className="dark-section py-20 text-white md:py-24">
-        <div className="site-container relative grid gap-6 md:grid-cols-3">
-          {[
-            [GraduationCap, "Role-aware", "Content is adapted for engineers, analysts, managers, and platform teams."],
-            [Users, "Hands-on", "Exercises can be mapped to realistic scenarios your teams recognize."],
-            [BookOpenCheck, "Measured", "Programs include clear outcomes, practice, and take-away references."],
-          ].map(([Icon, title, text]) => (
-            <div key={title as string} className="rounded-[22px] border border-white/12 bg-white/[0.06] p-7 backdrop-blur" data-reveal>
-              <Icon className="text-cyan-300" size={26} aria-hidden />
-              <h3 className="mt-6 text-xl font-extrabold">{title as string}</h3>
-              <p className="mt-3 leading-7 text-slate-300">{text as string}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <ConsultationCTA />
     </div>
   );
 }

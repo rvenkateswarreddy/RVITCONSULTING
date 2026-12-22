@@ -2,64 +2,111 @@ import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 
-const serviceLinks = [
-  ["Digital engineering", "/services#digital-engineering"],
-  ["Cloud modernization", "/services#cloud-modernization"],
-  ["Data & intelligence", "/services#data-intelligence"],
-  ["Marketing support", "/marketing"],
-  ["Project support", "/project-support"],
+const columns = [
+  {
+    heading: "Technology Consulting",
+    links: [
+      { label: "Services Overview", href: "/services" },
+      { label: "Software Engineering", href: "/services/software-engineering" },
+      { label: "Web & Mobile Development", href: "/services/web-development" },
+      { label: "Cloud & DevOps", href: "/services/cloud-engineering" },
+      { label: "Data & Generative AI", href: "/services/data-engineering-and-analytics" },
+      { label: "Security & Resilience", href: "/services/security-and-resilience" },
+    ],
+  },
+  {
+    heading: "Talent, Support & Learning",
+    links: [
+      { label: "Project Support", href: "/project-support" },
+      { label: "Dedicated Engineering Teams", href: "/dedicated-teams" },
+      { label: "IT Staffing & Recruitment", href: "/staffing" },
+      { label: "Careers & Open Roles", href: "/careers" },
+      { label: "Corporate Training", href: "/corporate-trainings" },
+      { label: "GenAI & Agentic AI Program", href: "/generative-ai-training" },
+    ],
+  },
+  {
+    heading: "Company & Work",
+    links: [
+      { label: "Portfolio & Case Studies", href: "/portfolio" },
+      { label: "Industries", href: "/industries" },
+      { label: "Business Marketing", href: "/marketing" },
+      { label: "Profile Services", href: "/profile-services" },
+      { label: "About RV IT", href: "/about" },
+      { label: "Leadership", href: "/leadership" },
+      { label: "Technical Insights", href: "/insights" },
+    ],
+  },
 ];
 
 export default function Footer() {
   return (
-    <footer className="enterprise-footer">
-      <div className="site-container py-12 md:py-14">
-        <div className="grid gap-10 border-b border-slate-200 pb-10 lg:grid-cols-[1.4fr_.8fr_.8fr]">
-          <div>
-            <BrandLogo />
-            <h2 className="display-font mt-5 max-w-xl text-2xl font-semibold leading-tight tracking-[-0.035em] text-[#081B33] md:text-3xl">
-              Technology consulting.<br />Recruitment. People.
-            </h2>
-            <Link href="/contactus" className="mt-6 inline-flex items-center gap-2 font-bold text-blue-700 hover:text-blue-900">
-              Start a conversation <ArrowUpRight size={18} aria-hidden />
-            </Link>
+    <footer className="border-t border-slate-200 bg-[#071C39] text-slate-200">
+      <div className="site-container py-14 md:py-16">
+        <div className="grid gap-10 border-b border-white/15 pb-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <BrandLogo inverse />
+            <p className="mt-5 max-w-sm text-sm leading-6 text-slate-300">
+              Engineering technology and connecting international enterprises with specialized
+              delivery, project support, and talent capabilities.
+            </p>
+            <div className="mt-6 space-y-2.5">
+              <a
+                href="mailto:contact@rvit.co.in"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-blue-300"
+              >
+                <Mail size={16} aria-hidden="true" />
+                contact@rvit.co.in
+              </a>
+              <div>
+                <Link
+                  href="/contact"
+                  className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-blue-300 hover:text-white"
+                >
+                  Discuss your project <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
           </div>
 
-          <div>
-            <h3 className="text-sm font-bold text-[#081B33]">Services</h3>
-            <ul className="mt-4 space-y-2.5">
-              {serviceLinks.map(([label, path]) => (
-                <li key={path}>
-                  <Link href={path} className="text-sm text-slate-600 hover:text-blue-700">
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-bold text-[#081B33]">Company</h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
-              <li><Link href="/about" className="hover:text-blue-700">About us</Link></li>
-              <li><Link href="/industries" className="hover:text-blue-700">Industries</Link></li>
-              <li><Link href="/corporate-trainings" className="hover:text-blue-700">Learning</Link></li>
-              <li><Link href="/careers" className="hover:text-blue-700">Careers</Link></li>
-              <li>
-                <a href="mailto:contact@rvit.co.in" className="inline-flex items-center gap-2 hover:text-blue-700">
-                  <Mail size={15} aria-hidden /> contact@rvit.co.in
-                </a>
-              </li>
-            </ul>
+          <div className="grid gap-8 sm:grid-cols-3 lg:col-span-8">
+            {columns.map((col) => (
+              <div key={col.heading}>
+                <h2 className="text-xs font-bold uppercase tracking-wider text-white">
+                  {col.heading}
+                </h2>
+                <ul className="mt-4 space-y-2.5">
+                  {col.links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="text-sm text-slate-300 transition-colors hover:text-white"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 pt-6 text-xs text-slate-500 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 pt-7 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
           <p>&copy; {new Date().getFullYear()} RV IT Consulting. All rights reserved.</p>
-          <div className="flex flex-wrap gap-5">
-            <Link href="/privacy-policy" className="hover:text-blue-700">Privacy</Link>
-            <Link href="/terms-of-service" className="hover:text-blue-700">Terms</Link>
-            <Link href="/cookies" className="hover:text-blue-700">Cookies</Link>
+          <div className="flex flex-wrap gap-6">
+            <Link href="/privacy-policy" className="hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link href="/terms-of-service" className="hover:text-white">
+              Terms of Service
+            </Link>
+            <Link href="/cookie-policy" className="hover:text-white">
+              Cookie Policy
+            </Link>
+            <Link href="/contact" className="hover:text-white">
+              Contact
+            </Link>
           </div>
         </div>
       </div>

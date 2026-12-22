@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 
 export const siteUrl = "https://www.rvit.co.in";
 export const siteName = "RV IT Consulting";
+export const siteEmail = "contact@rvit.co.in";
 export const defaultDescription =
-  "RV IT Consulting helps organizations modernize technology, strengthen delivery teams, and build lasting digital capability.";
+  "RV IT Consulting designs, builds, and supports digital platforms while connecting organizations with specialized technology talent.";
 export const socialImage = "/assets/brand/consulting-team-hero.png";
 
 export function createPageMetadata(
   title: string,
   description: string,
   path: string,
+  image: string = socialImage,
 ): Metadata {
   const canonicalPath = path === "/" ? "/" : path.replace(/\/$/, "");
 
@@ -28,10 +30,10 @@ export function createPageMetadata(
       locale: "en_US",
       images: [
         {
-          url: socialImage,
+          url: image,
           width: 1748,
           height: 899,
-          alt: "RV IT Consulting technology consultants collaborating",
+          alt: `${title} — ${siteName}`,
         },
       ],
     },
@@ -39,7 +41,7 @@ export function createPageMetadata(
       card: "summary_large_image",
       title: `${title} | ${siteName}`,
       description,
-      images: [socialImage],
+      images: [image],
     },
   };
 }

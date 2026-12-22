@@ -2,60 +2,90 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { createPageMetadata } from "../seo";
-import PageIntro from "../components/PageIntro";
+import PageHero from "../components/PageHero";
+import ConsultationCTA from "../components/ConsultationCTA";
+import { industriesData } from "@/data/industries";
 
 export const metadata = createPageMetadata(
   "Industries",
-  "Industry-aware technology consulting for financial services, healthcare, retail, education, and technology organizations.",
+  "Industry-aware technology consulting for financial services, healthcare, retail & commerce, and education.",
   "/industries",
 );
 
-const industries = [
-  ["Financial services", "Modernize secure customer journeys, data platforms, risk processes, and operational systems.", "/assets/Industries/Finance.webp", "Secure modernization"],
-  ["Healthcare", "Improve care operations and digital experiences while respecting privacy, resilience, and regulation.", "/assets/Industries/Healthcare.webp", "Connected care"],
-  ["Retail & commerce", "Build responsive commerce, data, and supply-chain capabilities around changing customer expectations.", "/assets/Industries/Retail.webp", "Customer-led platforms"],
-  ["Education", "Create accessible learning platforms, institutional systems, and better digital services for learners and staff.", "/assets/Industries/Education.webp", "Digital learning"],
-] as const;
-
 export default function IndustriesPage() {
   return (
-    <div className="rv-interior rv-industries">
-      <PageIntro
-        title="Different industries."
-        emphasis="Different needs."
-        description="Technology shaped around the people you serve, the systems you depend on, and the way your industry works."
-        image="/assets/media/about-consultants.jpg"
-        action="Discuss your industry"
-        href="/contactus"
-        variant="wide"
+    <div>
+      <PageHero
+        eyebrow="Industries"
+        title="Technology shaped around your sector's realities."
+        description="We align software engineering, data governance, and cloud resilience to the operational and regulatory context of your industry."
+        primaryCta={{ label: "Discuss your industry", href: "/contact" }}
+        image={{
+          src: "/assets/media/about-consultants.jpg",
+          alt: "Industry technology consultants reviewing architecture",
+        }}
       />
 
-      <section className="editorial-section">
-        <div className="site-container space-y-20">
-          {industries.map(([title, body, image, label], index) => (
-            <article key={title} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16" data-reveal>
-              <div className={`media-panel min-h-[400px] ${index % 2 ? "lg:order-2" : ""}`}>
-                <Image src={image} alt="" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#081B33]/60 to-transparent" />
-                <p className="absolute bottom-6 left-6 text-xs font-extrabold uppercase tracking-[0.14em] text-white">{label}</p>
+      <section className="section-pad bg-white">
+        <div className="site-container space-y-12">
+          {industriesData.map((industry, index) => (
+            <article
+              key={industry.slug}
+              data-reveal
+              className="grid-12 items-center rounded border border-slate-200 bg-[#F1F5F9] p-6 md:p-8"
+            >
+              <div
+                className={`col-span-4 md:col-span-8 lg:col-span-5 ${
+                  index % 2 ? "lg:order-2" : ""
+                }`}
+              >
+                <div className="relative aspect-[16/10] overflow-hidden rounded border border-slate-200 bg-white">
+                  <Image
+                    src={industry.image}
+                    alt={industry.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                  />
+                </div>
               </div>
-              <div className={index % 2 ? "lg:order-1" : ""}>
-                <span className="text-sm font-extrabold text-blue-600">0{index + 1}</span>
-                <h2 className="section-title mt-5">{title}</h2>
-                <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">{body}</p>
-                <Link href="/contactus" className="mt-8 inline-flex items-center gap-2 font-bold text-blue-600">Discuss your priorities <ArrowRight size={17} aria-hidden /></Link>
+
+              <div
+                className={`col-span-4 md:col-span-8 lg:col-span-7 ${
+                  index % 2 ? "lg:order-1" : ""
+                }`}
+              >
+                <p className="text-xs font-bold uppercase tracking-wider text-[#1456D9]">
+                  0{index + 1} · {industry.label}
+                </p>
+                <h2 className="mt-2 text-2xl font-bold text-[#071C39] sm:text-3xl">
+                  {industry.title}
+                </h2>
+                <p className="mt-3 text-base leading-7 text-slate-600">{industry.summary}</p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {industry.capabilities.map((cap) => (
+                    <span
+                      key={cap}
+                      className="rounded border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-[#172B4D]"
+                    >
+                      {cap}
+                    </span>
+                  ))}
+                </div>
+                <Link
+                  href={`/industries/${industry.slug}`}
+                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-[#1456D9] hover:underline"
+                >
+                  Explore {industry.title.toLowerCase()} capabilities{" "}
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="soft-section py-20">
-        <div className="site-container grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center" data-reveal>
-          <h2 className="section-title">Your sector is not a template.</h2>
-          <p className="text-lg leading-8 text-slate-600">Our first job is to understand the economics, constraints, users, and systems already in play. That context shapes the roadmap, team, architecture, and pace of delivery.</p>
-        </div>
-      </section>
+      <ConsultationCTA />
     </div>
   );
 }

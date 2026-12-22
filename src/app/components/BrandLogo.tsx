@@ -14,9 +14,9 @@ export default function BrandLogo({
   return (
     <span
       role="img"
-      aria-label="RV IT"
+      aria-label="RV IT Consulting"
       className={`inline-flex shrink-0 items-center ${
-        inverse ? "rounded-md bg-white px-3 py-2 shadow-sm" : ""
+        inverse ? "rounded bg-white px-2.5 py-1.5 shadow-sm" : ""
       } ${className}`}
     >
       <Image
@@ -26,13 +26,13 @@ export default function BrandLogo({
         height={302}
         priority
         className={`w-auto object-contain ${
-          compact ? "h-8" : inverse ? "h-12" : "h-10"
+          compact ? "h-7" : inverse ? "h-10" : "h-9"
         }`}
-        sizes={compact ? "60px" : inverse ? "90px" : "76px"}
+        sizes={compact ? "52px" : inverse ? "76px" : "68px"}
       />
       <span
-        className="ml-2 font-sans text-[17px] font-bold tracking-[0.16em] text-[#081B33]"
-        aria-hidden
+        className="ml-2 font-sans text-[16px] font-bold tracking-[0.16em] text-[#071C39]"
+        aria-hidden="true"
       >
         IT
       </span>
