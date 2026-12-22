@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, BookOpenCheck, Download } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { createPageMetadata } from "../seo";
 import PageHero from "../components/PageHero";
 import ConsultationCTA from "../components/ConsultationCTA";
@@ -16,7 +16,7 @@ export default function CorporateTrainingsPage() {
   return (
     <div>
       <PageHero
-        eyebrow="For Trainees & Engineering Teams"
+        context="For Trainees & Engineering Teams"
         title="Practical technology training built around real production workflows."
         description="Equip engineering teams, analysts, and emerging professionals with hands-on capability in Python, Generative AI, Cloud & DevOps, Data Analytics, and Enterprise Platforms."
         primaryCta={{ label: "Explore GenAI & Agentic AI", href: "/generative-ai-training" }}
@@ -25,6 +25,7 @@ export default function CorporateTrainingsPage() {
           src: "/assets/media/training-seminar.jpg",
           alt: "Technology professionals participating in a corporate training workshop",
         }}
+        surface="white"
       />
 
       {/* Flagship GenAI Program Highlight */}
@@ -32,8 +33,8 @@ export default function CorporateTrainingsPage() {
         <div className="site-container">
           <div className="grid-12 items-center">
             <div className="col-span-4 md:col-span-8 lg:col-span-7">
-              <p className="eyebrow eyebrow--light">Flagship Program</p>
-              <h2 className="mt-3 text-3xl font-bold !text-white">
+              <p className="text-sm font-medium text-blue-300">Flagship Program</p>
+              <h2 className="mt-2 text-3xl font-bold !text-white">
                 Python, GenAI &amp; Agentic AI Training (18 Weeks)
               </h2>
               <p className="mt-3 max-w-2xl text-base leading-7 text-slate-300">
@@ -55,7 +56,7 @@ export default function CorporateTrainingsPage() {
               </div>
             </div>
             <div className="col-span-4 md:col-span-8 lg:col-span-5">
-              <div className="relative aspect-[16/10] overflow-hidden rounded border border-white/15 bg-slate-800">
+              <div className="relative aspect-[16/10] overflow-hidden bg-slate-800">
                 <Image
                   src="/assets/media/gen-ai-training-poster.webp"
                   alt="RV IT Consulting Generative AI Training"
@@ -70,40 +71,39 @@ export default function CorporateTrainingsPage() {
       </section>
 
       {/* Program Catalogue */}
-      <section className="section-pad bg-white">
+      <section className="section-pad bg-[#F1F5F9]">
         <div className="site-container">
           <div className="max-w-2xl">
-            <p className="eyebrow">Training Tracks</p>
-            <h2 className="mt-3 text-3xl font-bold text-[#071C39]">
-              Role-based academies and team workshops.
+            <h2 className="text-3xl font-bold text-[#071C39]">
+              Role-based academies and team workshops
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200 bg-white">
             {trainingProgramsData.map((program) => (
               <article
                 key={program.slug}
-                className="flex flex-col justify-between rounded border border-slate-200 bg-[#F1F5F9] p-7"
+                className="flex flex-col justify-between gap-4 p-6 md:flex-row md:items-center md:p-7"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-bold uppercase tracking-wider text-[#1456D9]">
-                      {program.category}
-                    </span>
-                    <span className="font-medium text-slate-500">{program.duration}</span>
-                  </div>
-                  <h3 className="mt-2.5 text-2xl font-bold text-[#071C39]">{program.title}</h3>
-                  <p className="mt-2.5 text-sm leading-6 text-slate-600">{program.summary}</p>
-                  <p className="mt-4 flex items-center gap-2 text-xs font-semibold text-slate-700">
-                    <BookOpenCheck size={15} className="text-[#1456D9]" aria-hidden="true" />
-                    {program.format}
+                <div className="max-w-2xl">
+                  <p className="text-xs font-medium text-slate-500">
+                    {program.category} · {program.duration} · {program.format}
                   </p>
+                  <h3 className="mt-1 text-xl font-bold text-[#071C39]">
+                    <Link
+                      href={`/corporate-trainings/${program.slug}`}
+                      className="hover:text-[#1456D9]"
+                    >
+                      {program.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">{program.summary}</p>
                 </div>
                 <Link
                   href={`/corporate-trainings/${program.slug}`}
-                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-[#1456D9] hover:underline"
+                  className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#1456D9] hover:underline"
                 >
-                  View program details <ArrowRight size={15} aria-hidden="true" />
+                  Program details <ArrowRight size={15} aria-hidden="true" />
                 </Link>
               </article>
             ))}

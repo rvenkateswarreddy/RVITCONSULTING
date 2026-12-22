@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Compass, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { createPageMetadata } from "../seo";
 import PageHero from "../components/PageHero";
 import ConsultationCTA from "../components/ConsultationCTA";
@@ -14,54 +14,62 @@ export default function LeadershipPage() {
   return (
     <div>
       <PageHero
-        eyebrow="Leadership & Governance"
         title="Accountable technical leadership across every engagement."
         description="Our practice is organized around hands-on engineering governance, direct client communication, and transparent delivery ownership."
         primaryCta={{ label: "Connect with our team", href: "/contact" }}
         secondaryCta={{ label: "About RV IT Consulting", href: "/about" }}
+        surface="white"
       />
 
-      <section className="section-pad bg-white">
+      <section className="section-pad bg-[#F1F5F9]">
         <div className="site-container">
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              {
-                icon: Compass,
-                title: "Engineering Practice Lead",
-                body: "Oversees solution architecture, code quality standards, security baselines, and technical delivery across web, mobile, cloud, and data engagements.",
-              },
-              {
-                icon: Users,
-                title: "Talent & Staffing Governance",
-                body: "Leads technical vetting, consultant onboarding, and employer alignment across North America, Europe, and India.",
-              },
-              {
-                icon: ShieldCheck,
-                title: "Corporate Learning & Enablement",
-                body: "Designs applied curricula, lab evaluations, and enterprise upskilling programs including our 18-week Python, GenAI & Agentic AI track.",
-              },
-            ].map(({ icon: Icon, title, body }) => (
-              <div key={title} className="rounded border border-slate-200 bg-[#F1F5F9] p-6">
-                <Icon size={22} className="text-[#1456D9]" aria-hidden="true" />
-                <h2 className="mt-4 text-xl font-bold text-[#071C39]">{title}</h2>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{body}</p>
-              </div>
-            ))}
+          <div className="grid-12 items-start">
+            <div className="col-span-4 md:col-span-8 lg:col-span-5">
+              <h2 className="text-2xl font-bold text-[#071C39] sm:text-3xl">
+                Practice governance
+              </h2>
+              <p className="mt-3 text-base leading-7 text-slate-600">
+                Every consulting engagement, staffing mandate, and corporate training cohort is
+                overseen by a dedicated practice lead.
+              </p>
+            </div>
+
+            <div className="col-span-4 divide-y divide-slate-200 border-y border-slate-200 bg-white md:col-span-8 lg:col-span-7">
+              {[
+                [
+                  "Engineering Practice",
+                  "Oversees solution architecture, code quality standards, security baselines, and technical delivery across web, mobile, cloud, and data engagements.",
+                ],
+                [
+                  "Talent & Staffing Operations",
+                  "Leads technical vetting, consultant onboarding, and employer alignment across North America, Europe, and India.",
+                ],
+                [
+                  "Corporate Learning",
+                  "Designs applied curricula, lab evaluations, and enterprise upskilling programs including our 18-week Python, GenAI & Agentic AI track.",
+                ],
+              ].map(([title, body]) => (
+                <div key={title} className="p-6">
+                  <h3 className="text-lg font-bold text-[#071C39]">{title}</h3>
+                  <p className="mt-1.5 text-sm leading-6 text-slate-600">{body}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="mt-12 rounded border border-slate-200 bg-[#F1F5F9] p-8">
-            <h2 className="text-2xl font-bold text-[#071C39]">Direct Engagement Policy</h2>
-            <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600">
-              Client enquiries submitted through our website or sent to{" "}
+          <div className="mt-12 border-t border-slate-300 pt-10">
+            <h2 className="text-xl font-bold text-[#071C39]">Direct Engagement Policy</h2>
+            <p className="mt-2 max-w-3xl text-base leading-7 text-slate-600">
+              Enquiries submitted through our website or sent to{" "}
               <a href="mailto:contact@rvit.co.in" className="font-semibold text-[#1456D9] underline">
                 contact@rvit.co.in
               </a>{" "}
-              are routed directly to the relevant practice lead so initial discovery conversations
-              focus immediately on technical scope, timeline, and delivery fit.
+              are routed directly to the relevant practice lead so initial conversations focus on
+              technical scope, timeline, and delivery fit.
             </p>
             <Link
               href="/contact"
-              className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#1456D9] hover:underline"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1456D9] hover:underline"
             >
               Start a discovery conversation <ArrowRight size={15} aria-hidden="true" />
             </Link>

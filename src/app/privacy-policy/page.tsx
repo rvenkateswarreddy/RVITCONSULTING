@@ -39,7 +39,6 @@ export default function PrivacyPolicyPage() {
   return (
     <div>
       <PageHero
-        eyebrow="Legal"
         title="Privacy Policy"
         description="Effective June 11, 2026 — How RV IT Consulting handles information submitted through rvit.co.in."
       />

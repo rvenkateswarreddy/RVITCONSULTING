@@ -12,7 +12,6 @@ export default function CookiePolicyPage() {
   return (
     <div>
       <PageHero
-        eyebrow="Legal"
         title="Cookie Policy"
         description="How RV IT Consulting uses browser storage and respects your preference choices."
       />

@@ -43,7 +43,6 @@ export default function TermsPage() {
   return (
     <div>
       <PageHero
-        eyebrow="Legal"
         title="Terms of Service"
         description="Effective June 11, 2026 — Terms governing use of rvit.co.in."
       />

@@ -7,7 +7,7 @@ import { servicesData } from "@/data/services";
 
 export const metadata = createPageMetadata(
   "Technology Consulting & Engineering Services",
-  "Enterprise software engineering, web and mobile development, cloud, DevOps, data & AI, enterprise applications, and security services from RV IT Consulting.",
+  "Software engineering, web and mobile development, cloud, DevOps, data & AI, enterprise applications, and security services from RV IT Consulting.",
   "/services",
 );
 
@@ -17,63 +17,62 @@ export default function ServicesPage() {
   return (
     <div>
       <PageHero
-        eyebrow="Technology Capabilities"
-        title="Engineering and consulting built for enterprise reliability."
-        description="From core software architecture and cloud modernization to data platforms, Generative AI, and security, we deliver practical technology capabilities."
+        title="Software engineering, cloud, and platform services."
+        description="We work alongside your internal teams to design, build, modernize, and support business-critical applications and data infrastructure."
         primaryCta={{ label: "Discuss your project", href: "/contact" }}
         secondaryCta={{ label: "Explore our work", href: "/portfolio" }}
         image={{
           src: "/assets/media/services-developers.jpg",
           alt: "Software engineers collaborating on an enterprise application",
         }}
+        surface="white"
       />
 
-      <section className="section-pad bg-white">
+      <section className="section-pad bg-[#F1F5F9]">
         <div className="site-container space-y-16">
           {categories.map((category) => {
             const items = servicesData.filter((s) => s.category === category);
             return (
-              <div key={category}>
-                <div className="border-b border-slate-200 pb-4">
-                  <p className="eyebrow">{category}</p>
+              <div key={category} className="grid-12 items-start">
+                <div className="col-span-4 md:col-span-8 lg:col-span-4">
+                  <h2 className="text-2xl font-bold text-[#071C39]">{category}</h2>
                 </div>
-                <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {items.map((service, idx) => (
-                    <article
-                      key={service.slug}
-                      data-reveal
-                      data-reveal-delay={String((idx % 3) + 1)}
-                      className="enterprise-card-hover flex flex-col justify-between rounded border border-slate-200 bg-[#F1F5F9] p-6"
-                    >
-                      <div>
-                        <h2 className="text-xl font-bold text-[#071C39]">{service.title}</h2>
-                        <p className="mt-2.5 text-sm leading-6 text-slate-600">
-                          {service.summary}
-                        </p>
-                        <div className="mt-4 flex flex-wrap gap-1.5">
-                          {service.technologies.slice(0, 5).map((tech) => (
-                            <span
-                              key={tech}
-                              className="rounded border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700"
+
+                <div className="col-span-4 divide-y divide-slate-200 border-t border-b border-slate-200 bg-white md:col-span-8 lg:col-span-8">
+                  {items.map((service) => (
+                    <article key={service.slug} className="p-6 md:p-7">
+                      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                        <div className="max-w-xl">
+                          <h3 className="text-xl font-bold text-[#071C39]">
+                            <Link
+                              href={`/services/${service.slug}`}
+                              className="hover:text-[#1456D9]"
                             >
-                              {tech}
-                            </span>
-                          ))}
+                              {service.title}
+                            </Link>
+                          </h3>
+                          <p className="mt-2 text-sm leading-6 text-slate-600">
+                            {service.summary}
+                          </p>
+                          <p className="mt-3 text-xs text-slate-500">
+                            {service.technologies.slice(0, 6).join(" · ")}
+                          </p>
                         </div>
-                      </div>
-                      <div className="mt-6 flex items-center justify-between border-t border-slate-200 pt-4">
-                        <Link
-                          href={`/services/${service.slug}`}
-                          className="inline-flex items-center gap-1 text-sm font-bold text-[#1456D9] hover:underline"
-                        >
-                          Service details <ArrowRight size={14} aria-hidden="true" />
-                        </Link>
-                        <Link
-                          href={`/contact?service=${service.slug}`}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#071C39] hover:text-[#1456D9]"
-                        >
-                          Enquire <ArrowUpRight size={13} aria-hidden="true" />
-                        </Link>
+
+                        <div className="flex shrink-0 items-center gap-4 pt-1">
+                          <Link
+                            href={`/services/${service.slug}`}
+                            className="inline-flex items-center gap-1 text-sm font-semibold text-[#1456D9] hover:underline"
+                          >
+                            Details <ArrowRight size={14} aria-hidden="true" />
+                          </Link>
+                          <Link
+                            href={`/contact?service=${service.slug}`}
+                            className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-[#071C39]"
+                          >
+                            Enquire <ArrowUpRight size={14} aria-hidden="true" />
+                          </Link>
+                        </div>
                       </div>
                     </article>
                   ))}

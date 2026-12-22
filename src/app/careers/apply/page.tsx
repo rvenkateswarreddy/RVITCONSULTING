@@ -38,7 +38,7 @@ export default async function CandidateApplyPage({
           </Link>
 
           <div className="mt-6 rounded border border-slate-200 bg-white p-6 shadow-sm md:p-10">
-            <p className="eyebrow">Candidate Application</p>
+            <p className="text-sm font-medium text-[#1456D9]">Candidate Application</p>
             <h1 className="mt-3 text-3xl font-bold text-[#071C39]">Submit your application</h1>
             <p className="mt-2 text-sm leading-6 text-slate-600">
               Upload your resume in PDF, DOC, or DOCX format (up to 5 MB). Our recruitment team

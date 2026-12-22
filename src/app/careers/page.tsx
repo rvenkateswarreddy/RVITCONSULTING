@@ -12,15 +12,16 @@ export default function CareersPage() {
   return (
     <div>
       <PageHero
-        eyebrow="For Candidates · Careers"
-        title="Build your next chapter with our engineering and consulting teams."
-        description="Explore currently open positions across software engineering, cloud, data, AI, and enterprise platforms—or register in our talent network for upcoming opportunities."
+        context="For Candidates"
+        title="Open positions and specialist talent network."
+        description="Explore currently open roles across software engineering, cloud, data, AI, and enterprise platforms—or register your resume for upcoming consulting requirements."
         primaryCta={{ label: "Submit application", href: "/careers/apply" }}
         secondaryCta={{ label: "Hiring talent? Employer portal", href: "/staffing" }}
         image={{
           src: "/assets/media/careers-collaboration.jpg",
           alt: "Engineers and consultants collaborating at work",
         }}
+        surface="white"
       />
       <CareersClient />
     </div>
