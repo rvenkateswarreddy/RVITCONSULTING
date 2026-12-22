@@ -1,29 +1,53 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "./seo";
+import { servicesData } from "@/data/services";
+import { caseStudies } from "@/data/portfolio";
+import { industriesData } from "@/data/industries";
+import { activeVacancies } from "@/data/careers";
+import { trainingProgramsData } from "@/data/training";
+import { insightsData } from "@/data/insights";
 
-const routes = [
+const staticRoutes = [
   "",
-  "/about",
   "/services",
-  "/marketing",
+  "/project-support",
+  "/dedicated-teams",
+  "/staffing",
+  "/careers",
+  "/careers/apply",
   "/corporate-trainings",
   "/generative-ai-training",
-  "/project-support",
   "/industries",
-  "/careers",
-  "/contactus",
+  "/portfolio",
+  "/marketing",
+  "/profile-services",
+  "/about",
+  "/leadership",
+  "/insights",
+  "/contact",
   "/privacy-policy",
   "/terms-of-service",
-  "/cookies",
+  "/cookie-policy",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  return routes.map((route) => ({
+  const dynamicRoutes = [
+    ...servicesData.map((s) => `/services/${s.slug}`),
+    ...caseStudies.map((c) => `/portfolio/${c.slug}`),
+    ...industriesData.map((i) => `/industries/${i.slug}`),
+    ...activeVacancies.map((v) => `/careers/${v.slug}`),
+    ...trainingProgramsData.map((t) => `/corporate-trainings/${t.slug}`),
+    ...insightsData.map((a) => `/insights/${a.slug}`),
+  ];
+
+  const allRoutes = [...staticRoutes, ...dynamicRoutes];
+
+  return allRoutes.map((route) => ({
     url: `${siteUrl}${route}`,
     lastModified,
     changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route === "/contactus" ? 0.8 : 0.7,
+    priority: route === "" ? 1 : route === "/contact" || route === "/services" ? 0.9 : 0.75,
   }));
 }

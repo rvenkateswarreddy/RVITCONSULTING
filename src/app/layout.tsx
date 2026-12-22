@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
-import "./interior.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ExperienceLayer from "./components/ExperienceLayer";
 import {
   defaultDescription,
+  siteEmail,
   siteName,
   siteUrl,
   socialImage,
@@ -18,23 +18,30 @@ const manrope = Manrope({
   display: "swap",
 });
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     template: "%s | RV IT Consulting",
-    default: "RV IT Consulting | Technology built for business",
+    default: "RV IT Consulting | Engineering Technology. Delivering Business Value.",
   },
   description: defaultDescription,
   applicationName: siteName,
   category: "technology consulting",
   keywords: [
-    "IT consulting",
-    "technology consulting",
-    "cloud modernization",
-    "software development",
-    "data analytics",
-    "cybersecurity",
-    "IT recruitment",
+    "enterprise IT consulting",
+    "software engineering",
+    "cloud engineering",
+    "DevOps automation",
+    "data engineering and analytics",
+    "generative AI consulting",
+    "IT staffing and recruitment",
+    "dedicated engineering teams",
     "corporate technology training",
   ],
   authors: [{ name: siteName, url: siteUrl }],
@@ -47,7 +54,7 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   openGraph: {
-    title: "RV IT Consulting | Technology built for business",
+    title: "RV IT Consulting | Engineering Technology. Delivering Business Value.",
     description: defaultDescription,
     url: siteUrl,
     siteName,
@@ -58,13 +65,13 @@ export const metadata: Metadata = {
         url: socialImage,
         width: 1748,
         height: 899,
-        alt: "RV IT Consulting technology consultants collaborating",
+        alt: "RV IT Consulting engineering and advisory team",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "RV IT Consulting | Technology built for business",
+    title: "RV IT Consulting | Engineering Technology. Delivering Business Value.",
     description: defaultDescription,
     images: [socialImage],
   },
@@ -89,17 +96,30 @@ const organizationSchema = {
   url: siteUrl,
   logo: `${siteUrl}/assets/brand/rvit-logo.svg`,
   image: `${siteUrl}${socialImage}`,
-  email: "contact@rvit.co.in",
+  email: siteEmail,
   description: defaultDescription,
-  areaServed: ["United States", "Canada", "Luxembourg", "India"],
+  areaServed: [
+    "United States",
+    "Canada",
+    "United Kingdom",
+    "Luxembourg",
+    "Finland",
+    "India",
+    "United Arab Emirates",
+    "Singapore",
+  ],
   knowsAbout: [
-    "IT consulting",
-    "Cloud modernization",
-    "Software engineering",
-    "Data analytics",
-    "Cybersecurity",
-    "Technology recruitment",
-    "Corporate training",
+    "Software Engineering",
+    "Web Development",
+    "Mobile Application Development",
+    "Cloud Engineering",
+    "DevOps and Automation",
+    "Data Engineering and Analytics",
+    "Generative AI",
+    "Enterprise Applications",
+    "Security and Resilience",
+    "IT Staffing and Recruitment",
+    "Corporate Technology Training",
   ],
 };
 
@@ -117,8 +137,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${manrope.variable} antialiased`}>
+    <html lang="en" className={`${manrope.variable} ${inter.variable}`}>
+      <body className="antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -127,9 +147,9 @@ export default function RootLayout({
         />
         <a
           href="#main-content"
-          className="fixed left-4 top-3 z-[100] -translate-y-24 rounded bg-white px-4 py-2 font-semibold text-[#081B33] shadow-lg transition-transform focus:translate-y-0"
+          className="fixed left-4 top-3 z-[100] -translate-y-24 rounded bg-[#071C39] px-4 py-2 text-sm font-semibold text-white shadow-lg transition-transform focus:translate-y-0"
         >
-          Skip to content
+          Skip to main content
         </a>
         <div className="flex min-h-screen flex-col">
           <Navbar />

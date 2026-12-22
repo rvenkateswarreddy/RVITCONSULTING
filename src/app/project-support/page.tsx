@@ -1,192 +1,174 @@
 import Link from "next/link";
-import PageIntro from "../components/PageIntro";
-import {
-  ArrowRight,
-  Check,
-  CheckCircle,
-  Clock3,
-  FileText,
-  Headphones,
-  UsersRound,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock3, Headphones, ShieldCheck } from "lucide-react";
 import { createPageMetadata } from "../seo";
+import PageHero from "../components/PageHero";
+import ConsultationCTA from "../components/ConsultationCTA";
 
 export const metadata = createPageMetadata(
-  "Project Support",
-  "Technical project support from RV IT Consulting including contract, part-time 4-hour, and full-time 8-hour support programs.",
+  "Project Support & Coverage Models",
+  "Compare focused technical support, contract support, 4-hour part-time, and 8-hour dedicated project support from RV IT Consulting.",
   "/project-support",
 );
 
 const supportModels = [
   {
-    title: "Technical support",
-    coverage: "Focused intervention",
-    bestFor: "A delivery blocker, technical decision, implementation issue, or review that needs experienced attention.",
-    body: "Hands-on support for troubleshooting, code review, configuration, integrations, and implementation challenges.",
-    points: ["Issue triage", "Technical guidance", "Delivery unblockers"],
+    code: "01",
+    title: "Focused Technical Support",
+    coverage: "On-demand / Issue-driven",
+    bestFor: "Unblocking an architectural decision, integration issue, or production incident.",
+    allocation: "Targeted hours",
+    ownership: "Advisory & troubleshooting",
+    included: [
+      "Root-cause triage & debugging",
+      "Code & architecture review",
+      "API, cloud, or DevOps unblockers",
+    ],
   },
   {
-    title: "Contract support",
+    code: "02",
+    title: "Contract Support",
     coverage: "Defined project window",
-    bestFor: "A milestone, temporary capability gap, specialist requirement, or clearly scoped delivery need.",
-    body: "Experienced specialists aligned to a defined project period, work package, or technical responsibility.",
-    points: ["Short-term needs", "Specialist skills", "Clear scope"],
+    bestFor: "Milestones, release surges, or temporary specialist skill gaps.",
+    allocation: "Fixed term / Milestone",
+    ownership: "Scoped work packages",
+    included: [
+      "Specialist engineering capacity",
+      "Clear deliverable milestones",
+      "Documentation & handover",
+    ],
   },
   {
-    title: "Part-time program",
+    code: "03",
+    title: "Part-Time Coverage",
     coverage: "4 hours per day",
-    bestFor: "Teams that need dependable daily technical help without a full-time allocation.",
-    body: "Focused daily coverage for reviews, implementation support, technical coordination, and continuity.",
-    points: ["Flexible coverage", "Regular availability", "Efficient support"],
+    bestFor: "Teams needing dependable daily progress without a full-time allocation.",
+    allocation: "20 hours / week",
+    ownership: "Daily sprint & review cadence",
+    included: [
+      "Consistent daily overlap window",
+      "Feature implementation & PR reviews",
+      "Cost-efficient continuity",
+    ],
   },
   {
-    title: "Full-time program",
+    code: "04",
+    title: "Dedicated Coverage",
     coverage: "8 hours per day",
-    bestFor: "Active programs that need consistent ownership, deeper context, and day-to-day delivery continuity.",
-    body: "Dedicated daily support integrated with the team rhythm, priorities, and delivery responsibilities.",
-    points: ["Dedicated availability", "Deeper project context", "Delivery continuity"],
+    bestFor: "Active programs requiring full-time ownership and deep product context.",
+    allocation: "40 hours / week",
+    ownership: "Embedded team member",
+    included: [
+      "Full-day engineering ownership",
+      "Direct sprint & standup participation",
+      "Production & release continuity",
+    ],
   },
-] as const;
-
-const projectAreas = [
-  "Full stack development",
-  "Cloud and DevOps",
-  "Data engineering",
-  "Power BI and analytics",
-  "ServiceNow and Workday",
-  "Mobile development",
-  "Technical documentation",
-  "Production support",
-] as const;
-
-const engagementSteps = [
-  ["01", "Share the delivery context", "Tell us what is moving, what is blocked, and where additional capability would help."],
-  ["02", "Choose the right coverage", "We align the skill, daily availability, responsibilities, and working window to the need."],
-  ["03", "Start with clear priorities", "The support professional joins with an understood scope, communication rhythm, and first priorities."],
-  ["04", "Review and adjust", "Progress, coverage, and next steps stay visible so the engagement can evolve with the project."],
 ] as const;
 
 export default function ProjectSupportPage() {
   return (
-    <div className="rv-interior rv-project-support">
-      <PageIntro
-        title="Your project."
-        emphasis="Our hands on deck."
-        description="Experienced technical support for the work already in motion. Choose focused help, contract support, or daily coverage."
-        image="/assets/media/technical-support-unbranded.webp"
-        action="Compare support options"
-        href="#support-models"
-        variant="split"
+    <div>
+      <PageHero
+        eyebrow="Project Support"
+        title="Structured technical support aligned to your delivery rhythm."
+        description="Choose focused technical intervention, contract support, 4-hour part-time coverage, or 8-hour dedicated engineering ownership."
+        primaryCta={{ label: "Plan your coverage", href: "/contact?service=project-support" }}
+        secondaryCta={{ label: "Explore dedicated teams", href: "/dedicated-teams" }}
+        image={{
+          src: "/assets/media/technical-support-unbranded.webp",
+          alt: "Technical support specialists reviewing system operations",
+        }}
       />
 
-      <section className="support-principles" aria-label="Project support principles">
-        <div className="site-container support-principle-grid">
+      {/* Principles Strip */}
+      <section className="border-b border-slate-200 bg-white py-10">
+        <div className="site-container grid gap-6 md:grid-cols-3">
           {[
-            [Headphones, "Practical help", "Support stays close to the technical work and current delivery priorities."],
-            [Clock3, "Flexible coverage", "Choose focused, contract, 4-hour, or 8-hour availability."],
-            [UsersRound, "Clear ownership", "Responsibilities, communication, and working rhythm are agreed from the start."],
-          ].map(([Icon, title, body]) => (
-            <div key={title as string} className="support-principle">
-              <Icon size={21} aria-hidden />
-              <div><strong>{title as string}</strong><p>{body as string}</p></div>
-            </div>
-          ))}
+            [Headphones, "Hands-on expertise", "Support stays close to your codebase, infrastructure, and active sprint priorities."],
+            [Clock3, "Predictable availability", "Agreed daily overlap windows across North American, European, and Indian time zones."],
+            [ShieldCheck, "Clear accountability", "Defined responsibilities, communication channels, and documented handovers."],
+          ].map(([Icon, title, desc]) => {
+            const IconComp = Icon as typeof Headphones;
+            return (
+              <div key={title as string} className="flex items-start gap-3.5">
+                <IconComp size={20} className="mt-1 shrink-0 text-[#1456D9]" aria-hidden="true" />
+                <div>
+                  <h2 className="text-base font-bold text-[#071C39]">{title as string}</h2>
+                  <p className="mt-1 text-sm text-slate-600">{desc as string}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
-      <section id="support-models" className="editorial-section scroll-mt-24">
+      {/* Comparison Layout */}
+      <section className="section-pad bg-[#F1F5F9]">
         <div className="site-container">
-          <div className="grid gap-8 lg:grid-cols-[.82fr_1.18fr] lg:items-end">
-            <div>
-              <h2 className="section-title mt-5">Coverage that fits the delivery need.</h2>
-            </div>
-            <p className="max-w-2xl text-lg leading-8 text-slate-600">
-              Start with the outcome and working rhythm. The support model should follow
-              the project—not force the project into a fixed package.
-            </p>
-          </div>
-
-          <div className="support-model-table mt-12">
-            <div className="support-model-header" aria-hidden="true">
-              <span>Support model</span><span>Best suited to</span><span>What is included</span>
-            </div>
-            {supportModels.map((model, index) => (
-              <article key={model.title} className="support-model-row" data-reveal>
-                <div className="support-model-name">
-                  <span>0{index + 1}</span>
-                  <h3>{model.title}</h3>
-                  <p>{model.coverage}</p>
-                </div>
-                <div className="support-model-fit">
-                  <small>Best suited to</small>
-                  <p>{model.bestFor}</p>
-                  <p>{model.body}</p>
-                </div>
-                <div className="support-model-points">
-                  <small>What is included</small>
-                  {model.points.map((point) => (
-                    <span key={point}><CheckCircle size={16} aria-hidden />{point}</span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="soft-section editorial-section">
-        <div className="site-container grid gap-14 lg:grid-cols-[.78fr_1.22fr] lg:gap-24">
-          <div data-reveal="left">
-            <h2 className="section-title mt-5">A clear start. A visible working rhythm.</h2>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-              Project support works best when priorities, availability, and ownership are
-              explicit. We keep the setup straightforward.
-            </p>
-            <Link href="/contactus?service=project-support" className="mt-8 inline-flex items-center gap-2 font-bold text-blue-600">
-              Plan your coverage <ArrowRight size={17} aria-hidden />
-            </Link>
-          </div>
-          <div className="support-steps" data-reveal="right">
-            {engagementSteps.map(([number, title, body]) => (
-              <article key={number} className="support-step">
-                <span>{number}</span>
-                <div><h3>{title}</h3><p>{body}</p></div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="editorial-section">
-        <div className="site-container grid gap-12 lg:grid-cols-[.82fr_1.18fr] lg:items-start">
-          <div data-reveal="left">
-            <h2 className="section-title mt-5">Support for the work already in motion.</h2>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-              We can support implementation teams, product groups, platform owners, and
-              delivery managers across day-to-day technical responsibilities.
-            </p>
-          </div>
-          <div className="support-area-list" data-reveal="right">
-            {projectAreas.map((area, index) => (
-              <div key={area}><span>0{index + 1}</span><FileText size={18} aria-hidden /><strong>{area}</strong><Check size={18} aria-hidden /></div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="dark-section py-20 text-white">
-        <div className="site-container relative flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
-          <div>
-            <p className="text-sm font-bold text-blue-100">Focused, contract, 4-hour, and 8-hour coverage</p>
-            <h2 className="display-font mt-4 max-w-3xl text-4xl font-semibold tracking-[-0.04em]">
-              What would help your project move forward?
+          <div className="max-w-2xl">
+            <p className="eyebrow">Coverage Comparison</p>
+            <h2 className="mt-3 text-3xl font-bold text-[#071C39] sm:text-4xl">
+              Compare support models side by side.
             </h2>
           </div>
-          <Link href="/contactus?service=project-support" className="button-light shrink-0">
-            Talk to our team <ArrowRight size={18} aria-hidden />
-          </Link>
+
+          <div className="mt-10 overflow-x-auto rounded border border-slate-200 bg-white shadow-sm">
+            <table className="w-full min-w-[780px] border-collapse text-left">
+              <thead>
+                <tr className="border-b border-slate-200 bg-[#071C39] text-xs font-bold uppercase tracking-wider text-white">
+                  <th className="px-6 py-4">Model</th>
+                  <th className="px-6 py-4">Coverage</th>
+                  <th className="px-6 py-4">Best Suited For</th>
+                  <th className="px-6 py-4">Included Scope</th>
+                  <th className="px-6 py-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 text-sm">
+                {supportModels.map((model) => (
+                  <tr key={model.code} className="align-top hover:bg-slate-50">
+                    <td className="px-6 py-5">
+                      <span className="text-xs font-bold text-[#1456D9]">{model.code}</span>
+                      <p className="mt-1 font-bold text-[#071C39]">{model.title}</p>
+                      <p className="mt-0.5 text-xs text-slate-500">{model.ownership}</p>
+                    </td>
+                    <td className="px-6 py-5">
+                      <span className="inline-block rounded border border-slate-200 bg-[#F1F5F9] px-2.5 py-1 text-xs font-semibold text-[#071C39]">
+                        {model.coverage}
+                      </span>
+                      <p className="mt-1.5 text-xs text-slate-500">{model.allocation}</p>
+                    </td>
+                    <td className="max-w-xs px-6 py-5 text-slate-600">{model.bestFor}</td>
+                    <td className="px-6 py-5">
+                      <ul className="space-y-1.5">
+                        {model.included.map((item) => (
+                          <li key={item} className="flex items-center gap-2 text-slate-700">
+                            <CheckCircle2
+                              size={15}
+                              className="shrink-0 text-[#1456D9]"
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </td>
+                    <td className="px-6 py-5 text-right">
+                      <Link
+                        href="/contact?service=project-support"
+                        className="inline-flex items-center gap-1 font-bold text-[#1456D9] hover:underline"
+                      >
+                        Request <ArrowRight size={14} aria-hidden="true" />
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
+
+      <ConsultationCTA />
     </div>
   );
 }

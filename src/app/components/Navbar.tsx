@@ -2,100 +2,273 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Mail, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
-
-const navItems = [
-  { name: "Services", path: "/services" },
-  { name: "Project Support", path: "/project-support" },
-  { name: "Marketing", path: "/marketing" },
-  { name: "Industries", path: "/industries" },
-  { name: "Learning", path: "/corporate-trainings" },
-  { name: "Careers", path: "/careers" },
-  { name: "Company", path: "/about" },
-];
+import { megaNavigation, type NavGroup } from "@/data/site";
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => setOpen(false), [pathname]);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    setMobileOpen(false);
+    setActiveMenu(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [open]);
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setActiveMenu(null);
+        setMobileOpen(false);
+      }
+    };
+    const handleClickOutside = (event: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setActiveMenu(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  const currentGroup: NavGroup | undefined = megaNavigation.find((g) => g.id === activeMenu);
 
   return (
     <>
-      <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="site-container flex h-[78px] items-center justify-between gap-5">
-        <Link href="/" className="flex items-center gap-3" aria-label="RV IT Consulting home">
+      <header
+        ref={headerRef}
+        onMouseLeave={() => setActiveMenu(null)}
+        className={`sticky top-0 z-50 border-b transition-shadow duration-200 ${
+          scrolled
+            ? "border-slate-200 bg-white/98 shadow-sm backdrop-blur-md"
+            : "border-slate-200/80 bg-white/95 backdrop-blur-md"
+        }`}
+      >
+      <div className="site-container flex h-[76px] items-center justify-between gap-6">
+        <Link href="/" className="flex shrink-0 items-center" aria-label="RV IT Consulting home">
           <BrandLogo />
         </Link>
 
-        <nav className="hidden items-center gap-5 xl:flex" aria-label="Primary navigation">
-          {navItems.map((item) => {
-            const active = pathname === item.path;
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+          {megaNavigation.map((group) => {
+            const isActive =
+              pathname === group.href ||
+              (group.href !== "/" && pathname.startsWith(group.href));
+            const isOpen = activeMenu === group.id;
             return (
-              <Link
-                key={item.path}
-                href={item.path}
-                className={`nav-link ${
-                  active ? "is-active" : ""
-                }`}
+              <div
+                key={group.id}
+                onMouseEnter={() => setActiveMenu(group.id)}
+                className="relative"
               >
-                {item.name}
-              </Link>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`mega-${group.id}`}
+                  onClick={() => setActiveMenu(isOpen ? null : group.id)}
+                  className={`inline-flex items-center gap-1.5 rounded px-3.5 py-2 text-sm font-semibold transition-colors ${
+                    isOpen || isActive
+                      ? "bg-[#F1F5F9] text-[#1456D9]"
+                      : "text-[#172B4D] hover:bg-slate-50 hover:text-[#1456D9]"
+                  }`}
+                >
+                  {group.label}
+                  <ChevronDown
+                    size={15}
+                    className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
             );
           })}
         </nav>
 
-        <div className="hidden items-center gap-4 xl:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <Link
-            href="/contactus"
-            className="nav-cta"
+            href="/careers"
+            className="rounded px-3 py-2 text-sm font-semibold text-[#172B4D] hover:text-[#1456D9]"
           >
-            Talk to an expert <ArrowUpRight size={16} aria-hidden />
+            Careers
+          </Link>
+          <Link
+            href="/contact"
+            className="btn-primary !py-2.5 !px-4 !text-sm"
+          >
+            Discuss your project
+            <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
         </div>
 
         <button
           type="button"
-          className="menu-toggle"
-          onClick={() => setOpen((value) => !value)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded border border-slate-300 text-[#071C39] lg:hidden"
+          onClick={() => setMobileOpen((prev) => !prev)}
           data-testid="menu-toggle"
-          aria-expanded={open}
+          aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
-          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
         >
-          {open ? <X aria-hidden /> : <Menu aria-hidden />}
+          {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
         </button>
       </div>
 
+      {/* Desktop Mega Menu Panel */}
+      {currentGroup && (
+        <div
+          id={`mega-${currentGroup.id}`}
+          className="hidden border-t border-slate-200 bg-white shadow-lg lg:block"
+        >
+          <div className="site-container py-8">
+            <div className="mb-5 flex items-center justify-between border-b border-slate-100 pb-3">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                {currentGroup.intent}
+              </p>
+              <Link
+                href={currentGroup.href}
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#1456D9] hover:underline"
+              >
+                View {currentGroup.label} overview <ArrowRight size={13} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-12 gap-8">
+              <div
+                className={`grid gap-8 ${
+                  currentGroup.featured
+                    ? "col-span-8 grid-cols-2"
+                    : "col-span-12 grid-cols-2 md:grid-cols-3"
+                }`}
+              >
+                {currentGroup.columns.map((col) => (
+                  <div key={col.heading}>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#071C39]">
+                      {col.heading}
+                    </h3>
+                    <ul className="mt-3 space-y-2">
+                      {col.items.map((item) => (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            className="group block rounded p-2 -mx-2 transition-colors hover:bg-[#F1F5F9]"
+                          >
+                            <span className="block text-sm font-semibold text-[#071C39] group-hover:text-[#1456D9]">
+                              {item.label}
+                            </span>
+                            {item.description && (
+                              <span className="mt-0.5 block text-xs text-slate-500">
+                                {item.description}
+                              </span>
+                            )}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+
+              {currentGroup.featured && (
+                <div className="col-span-4 rounded border border-slate-200 bg-[#F1F5F9] p-6">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#1456D9]">
+                    {currentGroup.featured.eyebrow}
+                  </p>
+                  <h4 className="mt-2 text-lg font-bold text-[#071C39]">
+                    {currentGroup.featured.title}
+                  </h4>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    {currentGroup.featured.summary}
+                  </p>
+                  <Link
+                    href={currentGroup.featured.href}
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#1456D9] hover:underline"
+                  >
+                    {currentGroup.featured.cta} <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       </header>
 
-      <div id="mobile-navigation" className={`mobile-navigation ${open ? "is-open" : ""}`} data-open={open ? "true" : "false"}>
-        <div className="site-container grid min-h-[calc(100dvh-78px)] content-between gap-10 py-8">
-          <nav className="mobile-nav-links" aria-label="Mobile navigation">
-            {navItems.map((item, index) => (
-              <Link key={item.path} href={item.path} tabIndex={open ? 0 : -1}>
-                <span>0{index + 1}</span>{item.name}<ArrowRight size={21} aria-hidden />
+      {/* Mobile & Medium Screen Navigation Drawer (outside header so backdrop-filter does not trap fixed positioning) */}
+      <div
+        id="mobile-navigation"
+        data-open={mobileOpen ? "true" : "false"}
+        aria-hidden={!mobileOpen}
+        className={`fixed inset-x-0 top-[76px] bottom-0 z-40 overflow-y-auto bg-white transition-opacity duration-200 lg:hidden ${
+          mobileOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      >
+        <div className="site-container space-y-6 py-6">
+          {megaNavigation.map((group) => (
+            <div key={group.id} className="border-b border-slate-200 pb-5">
+              <Link
+                href={group.href}
+                tabIndex={mobileOpen ? 0 : -1}
+                className="flex items-center justify-between text-base font-bold text-[#071C39]"
+              >
+                {group.label}
+                <ArrowRight size={16} className="text-[#1456D9]" aria-hidden="true" />
               </Link>
-            ))}
-          </nav>
-          <div className="mobile-nav-footer">
-            <a href="mailto:contact@rvit.co.in" tabIndex={open ? 0 : -1}><Mail size={17} aria-hidden /> contact@rvit.co.in</a>
-            <Link href="/contactus" className="mobile-nav-cta" tabIndex={open ? 0 : -1}>Start a conversation <ArrowUpRight size={18} aria-hidden /></Link>
+              <div className="mt-3 grid gap-2 pl-2">
+                {group.columns.flatMap((col) =>
+                  col.items.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      tabIndex={mobileOpen ? 0 : -1}
+                      className="py-1 text-sm text-slate-600 hover:text-[#1456D9]"
+                    >
+                      {item.label}
+                    </Link>
+                  )),
+                )}
+              </div>
+            </div>
+          ))}
+
+          <div className="space-y-3 pt-2">
+            <a
+              href="mailto:contact@rvit.co.in"
+              tabIndex={mobileOpen ? 0 : -1}
+              className="flex items-center gap-2 text-sm font-semibold text-[#172B4D]"
+            >
+              <Mail size={16} className="text-[#1456D9]" aria-hidden="true" />
+              contact@rvit.co.in
+            </a>
+            <Link
+              href="/contact"
+              tabIndex={mobileOpen ? 0 : -1}
+              className="btn-primary w-full"
+            >
+              Discuss your project <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>

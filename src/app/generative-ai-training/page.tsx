@@ -1,64 +1,75 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { createPageMetadata } from "../seo";
+import { modules, projects, assessments, tools } from "./curriculum";
 import "./training.css";
 
-const description = "Hands-on Generative AI training with real-time projects at RV IT Consulting. Explore AI foundations, prompting, RAG, AI applications, and responsible AI practices.";
-const baseMetadata = createPageMetadata("Generative AI Training with Real-Time Projects", description, "/generative-ai-training");
+const description = "An 18-week Python, GenAI and Agentic AI training program: approximately 205 curriculum hours, eight modules, and three industry-grade capstones with LangChain, LangGraph and MCP.";
+const baseMetadata = createPageMetadata("Python, GenAI & Agentic AI Training", description, "/generative-ai-training");
 export const metadata = {
   ...baseMetadata,
   openGraph: { ...baseMetadata.openGraph, images: [{ url: "/assets/media/gen-ai-training-poster.png", width: 1536, height: 1024, alt: "RV IT Consulting Generative AI Training" }] },
   twitter: { ...baseMetadata.twitter, images: ["/assets/media/gen-ai-training-poster.png"] },
 };
 
-const modules = [
-  ["AI & LLM foundations", "Understand generative AI, language models, capabilities, limitations, and how to choose an appropriate use case."],
-  ["Prompt engineering", "Practice clear instructions, context, examples, structured outputs, and iterative improvements."],
-  ["Building AI applications", "Explore model APIs, application workflows, error handling, and the basics of connecting AI to software."],
-  ["RAG & document intelligence", "Learn how document preparation, embeddings, retrieval, and source references support knowledge-based assistants."],
-  ["AI workflows & agents", "Explore tool use, multi-step tasks, human approval, and the boundaries of automation."],
-  ["Evaluation & responsible use", "Check output quality, handle sensitive information, recognize unreliable answers, and consider cost and latency."],
-];
-const projects = [
-  ["Document Q&A assistant", "Build a prototype that answers questions from sample documents and points users to supporting sources.", "Practice: document preparation, retrieval, grounded responses."],
-  ["Customer-support copilot", "Create a workflow that categorizes sample enquiries and drafts responses for human review.", "Practice: prompt design, structured output, approval steps."],
-  ["Business workflow assistant", "Turn sample meeting notes into summaries, action items, and draft follow-ups, then evaluate the results.", "Practice: multi-step workflows, evaluation, useful outputs."],
-];
 const faqs = [
-  ["Who is this training for?", "Professionals, developers, analysts, and corporate teams who want to apply generative AI to practical work. The learning plan is adapted to the audience and its goals."],
-  ["Do I need coding experience?", "Foundations and business-use topics can be approached without coding. Application-building and RAG projects benefit from basic Python or JavaScript and familiarity with APIs. We discuss prerequisites before planning your training."],
-  ["What does real-time project training include?", "Hands-on work through realistic scenarios: define a problem, build a prototype, test the outputs, and review improvements. The examples above illustrate possible projects; the final project scope is agreed for your program. Exercises can use sample or approved data rather than confidential production data."],
-  ["What are the duration, fees, and schedule?", "These depend on your starting level, selected topics, project scope, and team size. Contact RV IT for a proposed learning plan, current availability, delivery options, and a quotation."],
-  ["Which tools will we use?", "Tools and model platforms are selected to match the agreed learning objectives. Required accounts, software, and any paid API access will be discussed before the program starts."],
-  ["Can the program be tailored to our company?", "Yes. Share your team’s roles, existing skills, technology stack, and priority use cases so we can discuss relevant modules and project exercises."],
+  ["Who is this training for?", "Developers, data analysts and engineers moving into GenAI roles. Basic programming exposure helps but is not required: the program starts with Python for data and AI work."],
+  ["How long is the program?", "The curriculum spans 18 weeks and lists approximately 205 hours across eight modules and three capstones. The PDF specifies three 3-hour sessions per week; contact RV IT to confirm the session timetable and how the full curriculum hours are allocated."],
+  ["How much of the training is hands-on?", "The stated format is 40% theory and 60% hands-on labs, with weekly assignments, module quizzes and three capstones. Foundations are kept lean so roughly 60% of the program focuses on GenAI and agentic applications."],
+  ["What projects will I complete?", "Enterprise Knowledge Assistant, Multi-Agent IT Operations Copilot, and Intelligent Insurance Claims Processing Agent. Deliverables include repositories, deployed demos, evaluation datasets and reports, architecture diagrams and presentations. Capstone metrics are assessment targets, not guaranteed production outcomes."],
+  ["What are the certification requirements?", "The curriculum requires an overall score of at least 70% and submission of all three capstones. Assessment weights and the capstone rubric are listed below."],
+  ["What are the fees, batch dates and access requirements?", "Contact RV IT for fees, current batch dates, delivery arrangements and required software or API accounts. These details are not specified in the curriculum."],
 ];
 
 export default function GenerativeAITrainingPage() {
   return (
     <div className="ai-course">
       <section className="site-container ai-course-hero">
-        <div><Link className="ai-course-back" href="/corporate-trainings">Learning / Generative AI</Link><p className="ai-course-label">LEARN. BUILD. APPLY.</p>
-          <h1>Generative AI training.<br /><em>Real-time projects.</em></h1>
-          <p className="ai-course-lead">Build practical AI skills through hands-on learning and real-time projects. Move from understanding the concepts to building, testing, and improving useful applications.</p>
-          <Link className="ai-course-button" href="/contactus?service=generative-ai-training">Enquire about training <ArrowUpRight size={19} aria-hidden /></Link>
+        <div><Link className="ai-course-back" href="/corporate-trainings">Learning / Generative AI</Link><p className="ai-course-label">PYTHON → GENAI → AGENTIC AI</p>
+          <h1>Python, GenAI &amp;<br /><em>Agentic AI training.</em></h1>
+          <p className="ai-course-lead">From Python fundamentals to building and deploying agentic AI systems. Learn through hands-on labs and real-time projects with LangChain, LangGraph and Model Context Protocol (MCP).</p>
+          <div className="ai-course-actions">
+            <Link className="ai-course-button" href="/contactus?service=generative-ai-training">Enquire about training <ArrowUpRight size={19} aria-hidden /></Link>
+            <a className="ai-course-download" href="/assets/training/rv-it-python-genai-agentic-ai-curriculum.pdf" download>Download full curriculum (PDF) <Download size={18} aria-hidden /></a>
+          </div>
         </div>
-        <Image src="/assets/media/gen-ai-training-poster.webp" width={1536} height={1024} alt="RV IT Consulting Generative AI Training. Practical skills for professionals and teams. AI foundations, prompting, and real-world applications." priority sizes="(max-width: 900px) 100vw, 45vw" />
+        <Image src="/assets/media/gen-ai-training-poster.webp" width={1536} height={1024} alt="RV IT Consulting Generative AI Training. Practical skills for professionals and teams." priority sizes="(max-width: 900px) 100vw, 45vw" />
       </section>
-      <nav className="site-container ai-course-nav" aria-label="Training page sections"><a href="#curriculum">What you’ll learn</a><a href="#projects">Real-time projects</a><a href="#approach">How training works</a><a href="#questions">FAQs</a></nav>
+      <dl className="site-container ai-course-facts">
+        {[["18", "weeks"], ["~205", "curriculum hours"], ["8", "learning modules"], ["3", "industry-grade capstones"]].map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+      <nav className="site-container ai-course-nav" aria-label="Training page sections"><a href="#curriculum">Course modules</a><a href="#projects">Real-time projects</a><a href="#approach">Tools &amp; learning outcomes</a><a href="#assessment">Assessment</a><a href="#questions">FAQs</a></nav>
       <section className="site-container ai-course-section" id="curriculum">
-        <p className="ai-course-label">THE LEARNING PLAN</p><h2>From foundations to application.</h2><p className="ai-course-intro">A flexible curriculum for business and technical audiences. Topics and depth are selected around your experience and goals.</p>
-        <div className="ai-course-grid">{modules.map(([title, body], i) => <article key={title}><span className="ai-course-number">0{i + 1}</span><h3>{title}</h3><p>{body}</p></article>)}</div>
+        <p className="ai-course-label">THE COMPLETE LEARNING PATH</p><h2>Eight modules. From Python to agents.</h2>
+        <p className="ai-course-intro">Designed for developers, data analysts and engineers moving into GenAI roles. Explore the topics and practical work in each module. The downloadable October 2026 curriculum includes the full unit-by-unit hour breakdown.</p>
+        <div className="ai-course-modules">{modules.map((module, i) => (
+          <details className="ai-course-module" key={module.title} open={i === 0}>
+            <summary><span className="ai-course-module-title"><small>MODULE {String(i + 1).padStart(2, "0")}</small><strong>{module.title}</strong></span><span className="ai-course-module-time">Weeks {module.weeks} · {module.hours} hours</span></summary>
+            <div className="ai-course-module-body"><p>{module.note}</p><ul>{module.topics.map(topic => <li key={topic}>{topic}</li>)}</ul><div className="ai-course-lab"><h3>Labs &amp; assessment</h3><p>{module.labs}</p></div></div>
+          </details>
+        ))}</div>
       </section>
       <section className="ai-course-projects" id="projects"><div className="site-container ai-course-section">
-        <p className="ai-course-label">LEARNING THROUGH DOING</p><h2>Real-time projects.<br /><em>Practical experience.</em></h2><p className="ai-course-intro">Apply what you learn to a working prototype. Project examples can be adapted to your role, skill level, and agreed training scope.</p>
-        <div className="ai-course-grid">{projects.map(([title, body, skills]) => <article key={title}><h3>{title}</h3><p>{body}</p><p className="ai-course-skills">{skills}</p></article>)}</div>
+        <p className="ai-course-label">THREE INDUSTRY-GRADE CAPSTONES</p><h2>Real-time projects.<br /><em>Portfolio-ready experience.</em></h2>
+        <p className="ai-course-intro">Build systems with access controls, human approval, evaluation and observability. Each capstone includes a working implementation, documented results and a demo. The metrics below are curriculum evaluation targets.</p>
+        <div className="ai-course-capstones">{projects.map((project, i) => <article key={project.title}>
+          <p className="ai-course-skills">CAPSTONE {i + 1} · Weeks {project.weeks} · {project.hours} hours</p><h3>{project.title}</h3><p>{project.body}</p>
+          <ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+          <details><summary>Tech stack, evaluation targets &amp; deliverables</summary><h4>Tech stack</h4><p>{project.stack}</p><h4>Evaluation targets</h4><p>{project.targets}</p><h4>What you deliver</h4><p>{project.deliverables}</p></details>
+        </article>)}</div>
       </div></section>
-      <section className="site-container ai-course-section" id="approach"><p className="ai-course-label">YOUR PATH TO PRACTICE</p><h2>A clear journey from idea to prototype.</h2>
-        <ol className="ai-course-steps">{[["Align", "Discuss your experience, goals, and use cases."], ["Learn", "Build the foundations through guided concepts and exercises."], ["Build", "Apply the learning to an agreed project scenario."], ["Review", "Evaluate results, identify limitations, and plan improvements."]].map(([title, body]) => <li key={title}><h3>{title}</h3><p>{body}</p></li>)}</ol>
+      <section className="site-container ai-course-section" id="approach"><p className="ai-course-label">BUILD, EVALUATE AND DEPLOY</p><h2>Skills you can put to work.</h2>
+        <ul className="ai-course-outcomes">{["Write clean Python for data handling, APIs and async workloads.", "Explain core ML/DL concepts, Transformers and LLM behavior.", "Build RAG with hybrid search, reranking, citations and measured quality.", "Create tool-using agents and stateful LangGraph workflows with approval and persistence.", "Expose and consume tools through MCP servers.", "Deploy AI apps with guardrails, observability, evaluation and cost/latency controls."].map(outcome => <li key={outcome}>{outcome}</li>)}</ul>
+        <h3>Tools you’ll work with</h3><ul className="ai-course-tools">{tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
+        <p className="ai-course-intro">Learning format: 40% theory and 60% hands-on labs, weekly assignments, module quizzes and three capstones. Leave with three portfolio-ready GitHub projects, deployed demos and evaluation reports to discuss in interviews.</p>
+      </section>
+      <section className="site-container ai-course-section" id="assessment"><p className="ai-course-label">ASSESSMENT &amp; CERTIFICATION</p><h2>Demonstrate what you can build.</h2><p className="ai-course-intro">Certification requires an overall score of 70% or more and submission of all three capstones.</p>
+        <table className="ai-course-assessment"><caption>Assessment weighting</caption><thead><tr><th scope="col">Component</th><th scope="col">Weight</th></tr></thead><tbody>{assessments.map(([name, weight]) => <tr key={name}><th scope="row">{name}</th><td>{weight}</td></tr>)}</tbody></table>
+        <p className="ai-course-intro">Each capstone is scored on functionality (30%), architecture and code quality (20%), evaluation results against targets (20%), security and guardrails (15%), and presentation and documentation (15%).</p>
       </section>
       <section className="site-container ai-course-section ai-course-faq" id="questions"><h2>Before you get started.</h2>{faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</section>
-      <section className="site-container ai-course-contact"><div><h2>Let’s plan your Gen AI training.</h2><p>Tell us your experience, team size, and what you’d like to build.</p></div><Link className="ai-course-button" href="/contactus?service=generative-ai-training">Request training details <ArrowUpRight size={19} aria-hidden /></Link></section>
+      <section className="site-container ai-course-contact"><div><h2>Start your Python-to-Agentic-AI journey.</h2><p>Ask about the next batch, fees and the confirmed session timetable.</p></div><Link className="ai-course-button" href="/contactus?service=generative-ai-training">Request training details <ArrowUpRight size={19} aria-hidden /></Link></section>
     </div>
   );
 }
