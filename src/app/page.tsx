@@ -256,10 +256,10 @@ export default function HomePage() {
                 reservations.
               </p>
               <Link
-                href="/contact?service=web-development"
+                href="/flight-bookings"
                 className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1456D9] hover:underline"
               >
-                Request launch updates <ArrowRight size={15} aria-hidden="true" />
+                Explore Flight Bookings <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
           </div>

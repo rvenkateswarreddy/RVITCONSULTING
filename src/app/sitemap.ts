@@ -17,6 +17,7 @@ const staticRoutes = [
   "/careers/apply",
   "/corporate-trainings",
   "/generative-ai-training",
+  "/flight-bookings",
   "/industries",
   "/portfolio",
   "/marketing",

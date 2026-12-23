@@ -108,6 +108,12 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <Link
+            href="/flight-bookings"
+            className="rounded px-3 py-2 text-sm font-semibold text-[#172B4D] hover:text-[#1456D9]"
+          >
+            Flight Bookings
+          </Link>
+          <Link
             href="/careers"
             className="rounded px-3 py-2 text-sm font-semibold text-[#172B4D] hover:text-[#1456D9]"
           >
@@ -252,6 +258,17 @@ export default function Navbar() {
               </div>
             </div>
           ))}
+
+          <div className="border-b border-slate-200 pb-5">
+            <Link
+              href="/flight-bookings"
+              tabIndex={mobileOpen ? 0 : -1}
+              className="flex items-center justify-between text-base font-bold text-[#071C39]"
+            >
+              Flight Bookings (Coming Soon)
+              <ArrowRight size={16} className="text-[#1456D9]" aria-hidden="true" />
+            </Link>
+          </div>
 
           <div className="space-y-3 pt-2">
             <a
