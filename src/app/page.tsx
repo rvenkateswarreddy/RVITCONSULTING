@@ -230,6 +230,27 @@ export default function HomePage() {
               </article>
             ))}
           </div>
+
+          <div className="mt-12 flex flex-col justify-between gap-6 border-t border-slate-300 pt-8 md:flex-row md:items-center">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#1456D9]">
+                Upcoming Launch
+              </p>
+              <h3 className="mt-1 text-xl font-bold text-[#071C39]">
+                Flight Bookings — Coming Soon
+              </h3>
+              <p className="mt-1.5 max-w-2xl text-sm leading-6 text-slate-600">
+                A dedicated international flight booking experience is launching soon—built for fast
+                route search, multi-currency fare comparison, and direct online reservations.
+              </p>
+            </div>
+            <Link
+              href="/contact?service=web-development"
+              className="btn-secondary shrink-0 !bg-white"
+            >
+              Request launch updates <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
