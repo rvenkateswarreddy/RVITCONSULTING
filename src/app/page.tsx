@@ -237,7 +237,7 @@ export default function HomePage() {
                 Upcoming Launch
               </p>
               <h3 className="mt-1 text-xl font-bold text-[#071C39]">
-                Flight Bookings — Coming Soon
+                Flight Booking Services — Launching January 2027
               </h3>
               <p className="mt-1.5 max-w-2xl text-sm leading-6 text-slate-600">
                 A dedicated international flight booking experience is launching soon—built for fast

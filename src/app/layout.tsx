@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ExperienceLayer from "./components/ExperienceLayer";
+import PromoPopup from "./components/PromoPopup";
 import {
   defaultDescription,
   siteEmail,
@@ -159,6 +160,7 @@ export default function RootLayout({
           <Footer />
         </div>
         <ExperienceLayer />
+        <PromoPopup />
       </body>
     </html>
   );
