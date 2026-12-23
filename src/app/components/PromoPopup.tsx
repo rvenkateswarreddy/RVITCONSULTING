@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
+import BrandLogo from "./BrandLogo";
 
 const promoSeenKey = "rvit-flight-promo-dismissed";
 
@@ -43,32 +45,69 @@ export default function PromoPopup() {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="RV IT Consulting Flight Booking Services — Launching January 2027"
+      aria-label="Flight Booking Services — Launching January 2027"
       className="fixed inset-0 z-[70] flex items-center justify-center bg-[#071C39]/75 p-4 backdrop-blur-xs"
       onClick={dismiss}
     >
       <div
-        className="relative w-full max-w-[540px] overflow-hidden rounded bg-white shadow-2xl"
+        className="relative grid w-full max-w-[780px] overflow-hidden rounded border border-slate-200 bg-white shadow-2xl md:grid-cols-[1.05fr_1fr]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={dismiss}
           aria-label="Close promotion"
-          className="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#071C39] shadow-md transition-colors hover:bg-[#071C39] hover:text-white"
+          className="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-[#071C39] transition-colors hover:bg-[#071C39] hover:text-white"
         >
-          <X size={18} aria-hidden="true" />
+          <X size={17} aria-hidden="true" />
         </button>
 
-        <div className="relative aspect-[9/10] w-full bg-[#071C39]">
+        <div className="relative min-h-[220px] bg-[#071C39] md:min-h-[400px]">
           <Image
-            src="/assets/media/flight-booking-launch-promo.jpg"
-            alt="RV IT Consulting Flight Booking Services — Launching January 2027. Contact contact@rvit.co.in or visit www.rvit.co.in"
+            src="/assets/media/flight-booking-launch.jpg"
+            alt="Modern international airport terminal and commercial aircraft at dusk"
             fill
             priority
             className="object-cover"
-            sizes="(max-width: 640px) 92vw, 540px"
+            sizes="(max-width: 768px) 92vw, 400px"
           />
+        </div>
+
+        <div className="flex flex-col justify-between p-6 sm:p-8">
+          <div>
+            <BrandLogo compact />
+            <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-[#1456D9]">
+              Launching January 2027
+            </p>
+            <h2 className="mt-2 text-2xl font-bold leading-snug text-[#071C39] sm:text-[1.75rem]">
+              Flight Booking Services
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-slate-600">
+              International flight search, multi-currency fare comparison, and direct online
+              reservations—engineered for global travelers and corporate travel teams.
+            </p>
+          </div>
+
+          <div className="mt-8 space-y-3 border-t border-slate-200 pt-5">
+            <Link
+              href="/contact?service=web-development"
+              onClick={dismiss}
+              className="btn-primary w-full !py-2.5 !text-sm"
+            >
+              Request launch updates
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+            <div className="flex items-center justify-between text-xs text-slate-500">
+              <Link
+                href="/portfolio/anb-group-travel"
+                onClick={dismiss}
+                className="font-semibold text-[#1456D9] hover:underline"
+              >
+                View ANB Group Travel →
+              </Link>
+              <span>contact@rvit.co.in</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>

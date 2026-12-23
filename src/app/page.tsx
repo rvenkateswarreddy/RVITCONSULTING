@@ -231,25 +231,37 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mt-12 flex flex-col justify-between gap-6 border-t border-slate-300 pt-8 md:flex-row md:items-center">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#1456D9]">
-                Upcoming Launch
-              </p>
-              <h3 className="mt-1 text-xl font-bold text-[#071C39]">
-                Flight Booking Services — Launching January 2027
-              </h3>
-              <p className="mt-1.5 max-w-2xl text-sm leading-6 text-slate-600">
-                A dedicated international flight booking experience is launching soon—built for fast
-                route search, multi-currency fare comparison, and direct online reservations.
-              </p>
+          <div className="mt-12 grid-12 items-center border-t border-slate-300 pt-10">
+            <div className="col-span-4 md:col-span-4 lg:col-span-4">
+              <div className="relative aspect-[16/10] overflow-hidden border border-slate-200 bg-[#071C39]">
+                <Image
+                  src="/assets/media/flight-booking-launch.jpg"
+                  alt="International airport terminal and commercial aircraft"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                />
+              </div>
             </div>
-            <Link
-              href="/contact?service=web-development"
-              className="btn-secondary shrink-0 !bg-white"
-            >
-              Request launch updates <ArrowRight size={15} aria-hidden="true" />
-            </Link>
+            <div className="col-span-4 md:col-span-4 lg:col-span-8">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#1456D9]">
+                Upcoming Launch · January 2027
+              </p>
+              <h3 className="mt-1.5 text-2xl font-bold text-[#071C39]">
+                Flight Booking Services
+              </h3>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
+                A dedicated international flight booking experience is launching in January
+                2027—built for fast route search, multi-currency fare comparison, and direct online
+                reservations.
+              </p>
+              <Link
+                href="/contact?service=web-development"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1456D9] hover:underline"
+              >
+                Request launch updates <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
