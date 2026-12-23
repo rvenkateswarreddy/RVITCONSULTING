@@ -50,7 +50,7 @@ export default function PromoPopup() {
       onClick={dismiss}
     >
       <div
-        className="relative grid w-full max-w-[780px] overflow-hidden rounded border border-slate-200 bg-white shadow-2xl md:grid-cols-[1.05fr_1fr]"
+        className="relative grid w-full max-w-[860px] overflow-hidden rounded border border-slate-200 bg-white shadow-2xl md:grid-cols-[1.35fr_1fr]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -62,14 +62,14 @@ export default function PromoPopup() {
           <X size={17} aria-hidden="true" />
         </button>
 
-        <div className="relative min-h-[220px] bg-[#071C39] md:min-h-[400px]">
+        <div className="relative aspect-[16/10] w-full bg-[#071C39] md:aspect-auto md:min-h-[380px]">
           <Image
             src="/assets/media/flight-booking-launch.jpg"
             alt="Modern international airport terminal and commercial aircraft at dusk"
             fill
             priority
-            className="object-cover"
-            sizes="(max-width: 768px) 92vw, 400px"
+            className="object-cover object-[80%_center]"
+            sizes="(max-width: 768px) 92vw, 500px"
           />
         </div>
 
