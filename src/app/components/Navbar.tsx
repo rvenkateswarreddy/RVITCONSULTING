@@ -265,7 +265,7 @@ export default function Navbar() {
               tabIndex={mobileOpen ? 0 : -1}
               className="flex items-center justify-between text-base font-bold text-[#071C39]"
             >
-              Flight Bookings (Coming Soon)
+              Flight Bookings
               <ArrowRight size={16} className="text-[#1456D9]" aria-hidden="true" />
             </Link>
           </div>

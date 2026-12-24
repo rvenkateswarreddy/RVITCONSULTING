@@ -8,6 +8,7 @@ import { caseStudies } from "@/data/portfolio";
 import { industriesData } from "@/data/industries";
 import { deliveryMethodology, engagementModels } from "@/data/site";
 import { insightsData } from "@/data/insights";
+import { buildAnbPartnerUrl } from "@/lib/anb-partner";
 import ContactForm from "./contact/ContactForm";
 
 export const metadata = createPageMetadata(
@@ -245,22 +246,32 @@ export default function HomePage() {
             </div>
             <div className="col-span-4 md:col-span-4 lg:col-span-8">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#1456D9]">
-                Upcoming Launch · January 2027
+                Official Travel Partner · ANB Group Travel
               </p>
               <h3 className="mt-1.5 text-2xl font-bold text-[#071C39]">
                 Flight Booking Services
               </h3>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-                A dedicated international flight booking experience is launching in January
-                2027—built for fast route search, multi-currency fare comparison, and direct online
-                reservations.
+                Book international flights online through our partner platform ANB Group Travel—
+                built for fast route search, multi-currency fare comparison, seat &amp; baggage
+                selection, and instant e-tickets.
               </p>
-              <Link
-                href="/flight-bookings"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1456D9] hover:underline"
-              >
-                Explore Flight Bookings <ArrowRight size={15} aria-hidden="true" />
-              </Link>
+              <div className="mt-5 flex flex-wrap items-center gap-5">
+                <a
+                  href={buildAnbPartnerUrl("homepage_banner", { campaign: "homepage_flight_promo" })}
+                  target="_blank"
+                  rel="noopener sponsored"
+                  className="btn-primary !py-2.5 !px-4 !text-sm"
+                >
+                  Book Flights Now <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+                <Link
+                  href="/flight-bookings"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1456D9] hover:underline"
+                >
+                  Explore Flight Bookings <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -494,7 +505,15 @@ export default function HomePage() {
                 <p className="text-xs font-semibold text-slate-500">Featured client</p>
                 <p className="mt-1 text-base font-bold text-[#071C39]">ANB Invest Group LLP</p>
                 <p className="mt-0.5 text-sm text-slate-600">
-                  ANB Group Travel — Android and web application development.
+                  ANB Group Travel — Android and web application development.{" "}
+                  <a
+                    href={buildAnbPartnerUrl("homepage_featured_client", { campaign: "anb_featured_client" })}
+                    target="_blank"
+                    rel="noopener sponsored"
+                    className="font-semibold text-[#1456D9] hover:underline"
+                  >
+                    Visit platform
+                  </a>
                 </p>
               </div>
             </div>

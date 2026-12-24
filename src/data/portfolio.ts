@@ -1,3 +1,5 @@
+import { buildAnbPartnerUrl } from "@/lib/anb-partner";
+
 export interface CaseStudy {
   slug: string;
   title: string;
@@ -23,7 +25,7 @@ export const caseStudies: CaseStudy[] = [
     title: "ANB Group Travel",
     client: "ANB Invest Group LLP",
     sector: "Travel & Aviation Booking",
-    liveUrl: "https://anbgrouptravel.com/",
+    liveUrl: buildAnbPartnerUrl("portfolio_case_study", { campaign: "anb_portfolio" }),
     statusNote: "Live production platform — Android and web application development.",
     summary:
       "International flight booking web platform and Android application for ANB Invest Group LLP, featuring multi-language localization, multi-currency pricing, and real-time itinerary search.",

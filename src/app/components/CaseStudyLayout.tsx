@@ -33,7 +33,7 @@ export default function CaseStudyLayout({ study }: { study: CaseStudy }) {
                   <a
                     href={study.liveUrl}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener sponsored"
                     className="btn-secondary !py-2.5 !px-4 !text-sm"
                   >
                     Visit live platform <ArrowUpRight size={15} aria-hidden="true" />

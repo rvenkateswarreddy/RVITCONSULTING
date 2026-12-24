@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, Mail, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
+import { buildAnbPartnerUrl } from "@/lib/anb-partner";
 
 const promoSeenKey = "rvit-flight-promo-dismissed";
 
@@ -45,7 +46,7 @@ export default function PromoPopup() {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Flight Booking Services — Launching January 2027"
+      aria-label="Flight Booking Services — Official Partner ANB Group Travel"
       className="fixed inset-0 z-[70] flex items-center justify-center bg-[#071C39]/80 p-4 backdrop-blur-xs"
       onClick={dismiss}
     >
@@ -84,20 +85,29 @@ export default function PromoPopup() {
 
             <div className="my-6 max-w-md">
               <p className="inline-block border-l-2 border-[#38BDF8] pl-3 text-xs font-semibold uppercase tracking-widest text-blue-200">
-                Launching January 2027
+                Official Travel Partner · ANB Group Travel
               </p>
               <h2 className="mt-3 text-3xl font-bold leading-tight !text-white sm:text-4xl">
                 Flight Booking Services
               </h2>
               <p className="mt-3 text-sm leading-6 text-slate-200 sm:text-base">
-                International flight search, transparent fare comparison, and direct online
-                reservations — coming soon from RV IT Consulting.
+                Search live international flights, compare transparent fares, and receive instant
+                e-tickets through our partner platform ANB Group Travel.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
+                <a
+                  href={buildAnbPartnerUrl("promo_popup", { campaign: "promo_popup" })}
+                  target="_blank"
+                  rel="noopener sponsored"
+                  onClick={dismiss}
+                  className="btn-primary !py-2.5 !px-5 !text-sm"
+                >
+                  Book Flights Now <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
                 <Link
                   href="/flight-bookings"
                   onClick={dismiss}
-                  className="btn-primary !py-2.5 !px-5 !text-sm"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-200 hover:text-white"
                 >
                   Learn more <ArrowRight size={15} aria-hidden="true" />
                 </Link>
