@@ -15,7 +15,8 @@ export default function BrandLogo({
     <span
       role="img"
       aria-label="RV IT Consulting"
-      className={`inline-flex shrink-0 items-center ${
+      translate="no"
+      className={`notranslate inline-flex shrink-0 items-center ${
         inverse ? "rounded bg-white px-2.5 py-1.5 shadow-sm" : ""
       } ${className}`}
     >

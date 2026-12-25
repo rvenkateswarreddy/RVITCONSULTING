@@ -30,7 +30,7 @@ export default function LanguageSelector({ compact = false }: { compact?: boolea
   }, []);
 
   return (
-    <div ref={containerRef} className="relative" data-no-translate>
+    <div ref={containerRef} className="notranslate relative" translate="no" data-no-translate>
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
