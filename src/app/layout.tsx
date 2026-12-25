@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ExperienceLayer from "./components/ExperienceLayer";
 import PromoPopup from "./components/PromoPopup";
+import LanguageProvider from "./components/LanguageProvider";
 import {
   defaultDescription,
   siteEmail,
@@ -140,27 +141,29 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${manrope.variable} ${inter.variable}`}>
       <body className="antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify([organizationSchema, websiteSchema]),
-          }}
-        />
-        <a
-          href="#main-content"
-          className="fixed left-4 top-3 z-[100] -translate-y-24 rounded bg-[#071C39] px-4 py-2 text-sm font-semibold text-white shadow-lg transition-transform focus:translate-y-0"
-        >
-          Skip to main content
-        </a>
-        <div className="flex min-h-screen flex-col">
-          <Navbar />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-        </div>
-        <ExperienceLayer />
-        <PromoPopup />
+        <LanguageProvider>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify([organizationSchema, websiteSchema]),
+            }}
+          />
+          <a
+            href="#main-content"
+            className="fixed left-4 top-3 z-[100] -translate-y-24 rounded bg-[#071C39] px-4 py-2 text-sm font-semibold text-white shadow-lg transition-transform focus:translate-y-0"
+          >
+            Skip to main content
+          </a>
+          <div className="flex min-h-screen flex-col">
+            <Navbar />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+          </div>
+          <ExperienceLayer />
+          <PromoPopup />
+        </LanguageProvider>
       </body>
     </html>
   );

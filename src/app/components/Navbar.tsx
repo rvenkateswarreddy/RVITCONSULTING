@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
+import LanguageSelector from "./LanguageSelector";
 import { megaNavigation, type NavGroup } from "@/data/site";
 
 export default function Navbar() {
@@ -119,6 +120,7 @@ export default function Navbar() {
           >
             Careers
           </Link>
+          <LanguageSelector />
           <Link
             href="/contact"
             className="btn-primary !py-2.5 !px-4 !text-sm"
@@ -270,7 +272,13 @@ export default function Navbar() {
             </Link>
           </div>
 
-          <div className="space-y-3 pt-2">
+          <div className="space-y-4 pt-2">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Language
+              </span>
+              <LanguageSelector compact />
+            </div>
             <a
               href="mailto:contact@rvit.co.in"
               tabIndex={mobileOpen ? 0 : -1}
