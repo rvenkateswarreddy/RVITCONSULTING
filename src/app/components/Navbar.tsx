@@ -6,10 +6,14 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import LanguageSelector from "./LanguageSelector";
+import { useLanguage } from "./LanguageProvider";
+import { localizePath, stripLocalePrefix } from "@/i18n/config";
 import { megaNavigation, type NavGroup } from "@/data/site";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const { language } = useLanguage();
+  const cleanPathname = stripLocalePrefix(pathname || "/");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -68,15 +72,15 @@ export default function Navbar() {
         }`}
       >
       <div className="site-container flex h-[76px] items-center justify-between gap-6">
-        <Link href="/" className="flex shrink-0 items-center" aria-label="RV IT Consulting home">
+        <Link href={localizePath("/", language)} className="flex shrink-0 items-center" aria-label="RV IT Consulting home">
           <BrandLogo />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
           {megaNavigation.map((group) => {
             const isActive =
-              pathname === group.href ||
-              (group.href !== "/" && pathname.startsWith(group.href));
+              cleanPathname === group.href ||
+              (group.href !== "/" && cleanPathname.startsWith(group.href));
             const isOpen = activeMenu === group.id;
             return (
               <div
@@ -109,20 +113,20 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <Link
-            href="/flight-bookings"
+            href={localizePath("/flight-bookings", language)}
             className="rounded px-3 py-2 text-sm font-semibold text-[#172B4D] hover:text-[#1456D9]"
           >
             Flight Bookings
           </Link>
           <Link
-            href="/careers"
+            href={localizePath("/careers", language)}
             className="rounded px-3 py-2 text-sm font-semibold text-[#172B4D] hover:text-[#1456D9]"
           >
             Careers
           </Link>
           <LanguageSelector />
           <Link
-            href="/contact"
+            href={localizePath("/contact", language)}
             className="btn-primary !py-2.5 !px-4 !text-sm"
           >
             Discuss your project
@@ -155,7 +159,7 @@ export default function Navbar() {
                 {currentGroup.intent}
               </p>
               <Link
-                href={currentGroup.href}
+                href={localizePath(currentGroup.href, language)}
                 className="inline-flex items-center gap-1 text-xs font-bold text-[#1456D9] hover:underline"
               >
                 View {currentGroup.label} overview <ArrowRight size={13} aria-hidden="true" />
@@ -179,7 +183,7 @@ export default function Navbar() {
                       {col.items.map((item) => (
                         <li key={item.href}>
                           <Link
-                            href={item.href}
+                            href={localizePath(item.href, language)}
                             className="group block rounded p-2 -mx-2 transition-colors hover:bg-[#F1F5F9]"
                           >
                             <span className="block text-sm font-semibold text-[#071C39] group-hover:text-[#1456D9]">
@@ -210,7 +214,7 @@ export default function Navbar() {
                     {currentGroup.featured.summary}
                   </p>
                   <Link
-                    href={currentGroup.featured.href}
+                    href={localizePath(currentGroup.featured.href, language)}
                     className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#1456D9] hover:underline"
                   >
                     {currentGroup.featured.cta} <ArrowRight size={15} aria-hidden="true" />
@@ -237,7 +241,7 @@ export default function Navbar() {
           {megaNavigation.map((group) => (
             <div key={group.id} className="border-b border-slate-200 pb-5">
               <Link
-                href={group.href}
+                href={localizePath(group.href, language)}
                 tabIndex={mobileOpen ? 0 : -1}
                 className="flex items-center justify-between text-base font-bold text-[#071C39]"
               >
@@ -249,7 +253,7 @@ export default function Navbar() {
                   col.items.map((item) => (
                     <Link
                       key={item.href}
-                      href={item.href}
+                      href={localizePath(item.href, language)}
                       tabIndex={mobileOpen ? 0 : -1}
                       className="py-1 text-sm text-slate-600 hover:text-[#1456D9]"
                     >
@@ -263,7 +267,7 @@ export default function Navbar() {
 
           <div className="border-b border-slate-200 pb-5">
             <Link
-              href="/flight-bookings"
+              href={localizePath("/flight-bookings", language)}
               tabIndex={mobileOpen ? 0 : -1}
               className="flex items-center justify-between text-base font-bold text-[#071C39]"
             >
@@ -288,7 +292,7 @@ export default function Navbar() {
               contact@rvit.co.in
             </a>
             <Link
-              href="/contact"
+              href={localizePath("/contact", language)}
               tabIndex={mobileOpen ? 0 : -1}
               className="btn-primary w-full"
             >

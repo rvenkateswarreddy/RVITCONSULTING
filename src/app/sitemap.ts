@@ -6,9 +6,10 @@ import { industriesData } from "@/data/industries";
 import { activeVacancies } from "@/data/careers";
 import { trainingProgramsData } from "@/data/training";
 import { insightsData } from "@/data/insights";
+import { locales, localizePath } from "@/i18n/config";
 
 const staticRoutes = [
-  "",
+  "/",
   "/services",
   "/project-support",
   "/dedicated-teams",
@@ -45,10 +46,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const allRoutes = [...staticRoutes, ...dynamicRoutes];
 
-  return allRoutes.map((route) => ({
-    url: `${siteUrl}${route}`,
-    lastModified,
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route === "/contact" || route === "/services" ? 0.9 : 0.75,
-  }));
+  return allRoutes.flatMap((route) =>
+    locales.map((locale) => {
+      const localized = localizePath(route, locale);
+      return {
+        url: `${siteUrl}${localized === "/" ? "" : localized}`,
+        lastModified,
+        changeFrequency: route === "/" ? ("weekly" as const) : ("monthly" as const),
+        priority: route === "/" ? 1 : route === "/contact" || route === "/services" ? 0.9 : 0.75,
+      };
+    }),
+  );
 }

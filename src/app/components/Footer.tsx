@@ -1,6 +1,11 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import BrandLogo from "./BrandLogo";
+import { useLanguage } from "./LanguageProvider";
+import { localizePath } from "@/i18n/config";
+import { getMessages } from "@/i18n/getMessages";
 
 const columns = [
   {
@@ -40,6 +45,10 @@ const columns = [
 ];
 
 export default function Footer() {
+  const { language } = useLanguage();
+  const msg = getMessages(language);
+  const l = (path: string) => localizePath(path, language);
+
   return (
     <footer className="border-t border-slate-200 bg-[#071C39] text-slate-200">
       <div className="site-container py-14 md:py-16">
@@ -47,8 +56,7 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <BrandLogo inverse />
             <p className="mt-5 max-w-sm text-sm leading-6 text-slate-300">
-              Engineering technology and connecting international enterprises with specialized
-              delivery, project support, and talent capabilities.
+              {msg.footer.tagline}
             </p>
             <div className="mt-6 space-y-2.5">
               <a
@@ -60,10 +68,10 @@ export default function Footer() {
               </a>
               <div>
                 <Link
-                  href="/contact"
+                  href={l("/contact")}
                   className="mt-2 inline-flex items-center gap-1.5 text-sm font-bold text-blue-300 hover:text-white"
                 >
-                  Discuss your project <ArrowUpRight size={15} aria-hidden="true" />
+                  {msg.footer.cta} <ArrowUpRight size={15} aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -79,7 +87,7 @@ export default function Footer() {
                   {col.links.map((link) => (
                     <li key={link.href}>
                       <Link
-                        href={link.href}
+                        href={l(link.href)}
                         className="text-sm text-slate-300 transition-colors hover:text-white"
                       >
                         {link.label}
@@ -95,17 +103,17 @@ export default function Footer() {
         <div className="flex flex-col gap-4 pt-7 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
           <p>&copy; {new Date().getFullYear()} RV IT Consulting. All rights reserved.</p>
           <div className="flex flex-wrap gap-6">
-            <Link href="/privacy-policy" className="hover:text-white">
-              Privacy Policy
+            <Link href={l("/privacy-policy")} className="hover:text-white">
+              {msg.footer.privacy}
             </Link>
-            <Link href="/terms-of-service" className="hover:text-white">
-              Terms of Service
+            <Link href={l("/terms-of-service")} className="hover:text-white">
+              {msg.footer.terms}
             </Link>
-            <Link href="/cookie-policy" className="hover:text-white">
-              Cookie Policy
+            <Link href={l("/cookie-policy")} className="hover:text-white">
+              {msg.footer.cookies}
             </Link>
-            <Link href="/contact" className="hover:text-white">
-              Contact
+            <Link href={l("/contact")} className="hover:text-white">
+              {msg.footer.contact}
             </Link>
           </div>
         </div>

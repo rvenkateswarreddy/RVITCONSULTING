@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Globe } from "lucide-react";
-import { languages } from "@/data/translations";
+import { getLocaleMeta, localeMetaList } from "@/i18n/config";
 import { useLanguage } from "./LanguageProvider";
 
 export default function LanguageSelector({ compact = false }: { compact?: boolean }) {
@@ -10,7 +10,7 @@ export default function LanguageSelector({ compact = false }: { compact?: boolea
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const current = languages.find((l) => l.code === language) ?? languages[0];
+  const current = getLocaleMeta(language);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -57,7 +57,7 @@ export default function LanguageSelector({ compact = false }: { compact?: boolea
             compact ? "left-0" : "right-0"
           }`}
         >
-          {languages.map((item) => {
+          {localeMetaList.map((item) => {
             const selected = item.code === language;
             return (
               <li key={item.code}>

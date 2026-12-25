@@ -8,20 +8,25 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { usePathname } from "next/navigation";
-import { languages, type LanguageCode } from "@/data/translations";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  defaultLocale,
+  getLocaleMeta,
+  locales,
+  localizePath,
+  stripLocalePrefix,
+  type Locale,
+} from "@/i18n/config";
 
 interface LanguageContextValue {
-  language: LanguageCode;
-  setLanguage: (code: LanguageCode) => void;
+  language: Locale;
+  setLanguage: (code: Locale) => void;
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
-  language: "en",
+  language: defaultLocale,
   setLanguage: () => {},
 });
-
-const storageKey = "rvit-language";
 
 declare global {
   interface Window {
@@ -45,7 +50,7 @@ export function useLanguage() {
   return useContext(LanguageContext);
 }
 
-function setGoogTransCookie(code: LanguageCode) {
+function setGoogTransCookie(code: Locale) {
   const value = code === "en" ? "/en/en" : `/en/${code}`;
   document.cookie = `googtrans=${value}; path=/; SameSite=Lax`;
   const host = window.location.hostname;
@@ -54,35 +59,39 @@ function setGoogTransCookie(code: LanguageCode) {
   }
 }
 
-function triggerGoogleCombo(code: LanguageCode): boolean {
+function triggerGoogleCombo(code: Locale): boolean {
   const select = document.querySelector<HTMLSelectElement>(".goog-te-combo");
   if (!select) return false;
-  select.value = code;
-  select.dispatchEvent(new Event("change", { bubbles: true }));
+  if (select.value !== code) {
+    select.value = code;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  }
   return true;
 }
 
-export default function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<LanguageCode>("en");
+export default function LanguageProvider({
+  initialLocale,
+  children,
+}: {
+  initialLocale: Locale;
+  children: ReactNode;
+}) {
+  const [language, setLanguageState] = useState<Locale>(initialLocale);
   const pathname = usePathname();
+  const router = useRouter();
 
-  const applyLanguage = useCallback((code: LanguageCode, shouldReloadIfEnglish = false) => {
-    const meta = languages.find((l) => l.code === code) ?? languages[0];
+  useEffect(() => {
+    setLanguageState(initialLocale);
+  }, [initialLocale]);
+
+  const applyTranslation = useCallback((code: Locale) => {
+    const meta = getLocaleMeta(code);
     document.documentElement.lang = meta.code;
     document.documentElement.dir = meta.dir;
     setGoogTransCookie(code);
 
-    if (code === "en") {
-      if (triggerGoogleCombo("en")) return;
-      if (shouldReloadIfEnglish) {
-        window.location.reload();
-      }
-      return;
-    }
-
     if (triggerGoogleCombo(code)) return;
 
-    // Wait briefly if Google Translate script is still initializing
     let attempts = 0;
     const timer = window.setInterval(() => {
       attempts += 1;
@@ -93,22 +102,6 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
   }, []);
 
   useEffect(() => {
-    let initial: LanguageCode = "en";
-    try {
-      const saved = window.localStorage.getItem(storageKey) as LanguageCode | null;
-      if (saved && languages.some((l) => l.code === saved)) {
-        initial = saved;
-      }
-    } catch {
-      // ignore storage errors
-    }
-
-    setLanguageState(initial);
-    const meta = languages.find((l) => l.code === initial) ?? languages[0];
-    document.documentElement.lang = meta.code;
-    document.documentElement.dir = meta.dir;
-    setGoogTransCookie(initial);
-
     window.googleTranslateElementInit = () => {
       if (!window.google?.translate?.TranslateElement) return;
       const host = document.getElementById("google_translate_element");
@@ -117,14 +110,14 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
       new window.google.translate.TranslateElement(
         {
           pageLanguage: "en",
-          includedLanguages: languages.map((l) => l.code).join(","),
+          includedLanguages: locales.join(","),
           autoDisplay: false,
         },
         "google_translate_element",
       );
 
-      if (initial !== "en") {
-        window.setTimeout(() => triggerGoogleCombo(initial), 250);
+      if (initialLocale !== "en") {
+        window.setTimeout(() => triggerGoogleCombo(initialLocale), 250);
       }
     };
 
@@ -136,25 +129,19 @@ export default function LanguageProvider({ children }: { children: ReactNode }) 
       script.async = true;
       document.body.appendChild(script);
     }
-  }, []);
+  }, [initialLocale]);
 
   useEffect(() => {
-    if (language !== "en") {
-      const timer = window.setTimeout(() => {
-        triggerGoogleCombo(language);
-      }, 250);
-      return () => window.clearTimeout(timer);
-    }
-  }, [pathname, language]);
+    applyTranslation(language);
+  }, [pathname, language, applyTranslation]);
 
-  const setLanguage = (code: LanguageCode) => {
+  const setLanguage = (code: Locale) => {
     setLanguageState(code);
-    try {
-      window.localStorage.setItem(storageKey, code);
-    } catch {
-      // ignore storage errors
-    }
-    applyLanguage(code, code === "en");
+    document.cookie = `NEXT_LOCALE=${code}; path=/; max-age=31536000; SameSite=Lax`;
+    applyTranslation(code);
+    const baseRoute = stripLocalePrefix(pathname || "/");
+    const targetUrl = localizePath(baseRoute, code);
+    router.push(targetUrl);
   };
 
   return (
