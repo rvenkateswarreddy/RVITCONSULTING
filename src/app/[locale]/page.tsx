@@ -36,47 +36,52 @@ export default async function HomePage({
   const l = (path: string) => localizePath(path, locale);
   return (
     <div>
-      {/* 1. Editorial Split Hero */}
-      <section className="border-b border-slate-200 bg-white">
-        <div className="site-container py-14 md:py-20 lg:py-24">
-          <div className="grid-12 items-center">
-            <div className="col-span-4 md:col-span-8 lg:col-span-6">
-              <h1 className="text-4xl font-bold leading-[1.12] text-[#071C39] sm:text-5xl lg:text-[3.25rem]">
-                {msg.hero.title}
-              </h1>
-              <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
-                {msg.hero.description}
-              </p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Link href={l("/contact")} className="btn-primary">
-                  {msg.hero.primaryCta}
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-                <Link href={l("/portfolio")} className="btn-secondary">
-                  {msg.hero.secondaryCta}
-                </Link>
-              </div>
-              <div className="mt-10 border-t border-slate-200 pt-5">
-                <p className="text-xs font-medium text-slate-500">
-                  {msg.hero.marketsLabel}
-                </p>
-                <p className="mt-1.5 text-lg font-bold tracking-wide text-[#071C39] sm:text-xl">
-                  USA &nbsp;·&nbsp; Finland &nbsp;·&nbsp; Luxembourg &nbsp;·&nbsp; Canada &nbsp;·&nbsp; Scotland
-                </p>
-              </div>
-            </div>
+      {/* 1. Full-Bleed Enterprise Overlay Hero */}
+      <section className="relative overflow-hidden border-b border-slate-200 bg-[#071C39] text-white">
+        <Image
+          src="/assets/brand/consulting-team-hero.png"
+          alt="RV IT Consulting engineers and consultants working together"
+          fill
+          priority
+          className="object-cover object-center"
+          sizes="100vw"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-[#071C39]/95 via-[#071C39]/82 to-[#071C39]/35"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[#071C39]/75 via-transparent to-transparent"
+          aria-hidden="true"
+        />
 
-            <div className="col-span-4 md:col-span-8 lg:col-span-6">
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#F1F5F9]">
-                <Image
-                  src="/assets/brand/consulting-team-hero.png"
-                  alt="RV IT Consulting engineers and consultants working together"
-                  fill
-                  priority
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </div>
+        <div className="site-container relative z-10 py-16 md:py-24 lg:py-28">
+          <div className="max-w-3xl">
+            <h1 className="text-4xl font-bold leading-[1.1] !text-white sm:text-5xl lg:text-[3.5rem]">
+              {msg.hero.title}
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-7 text-slate-200 sm:text-lg">
+              {msg.hero.description}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link href={l("/contact")} className="btn-primary">
+                {msg.hero.primaryCta}
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <Link
+                href={l("/portfolio")}
+                className="inline-flex items-center justify-center gap-2 rounded border border-white/35 bg-white/10 px-6 py-3.5 text-[15px] font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
+              >
+                {msg.hero.secondaryCta}
+              </Link>
+            </div>
+            <div className="mt-12 border-t border-white/20 pt-5">
+              <p className="text-xs font-medium text-blue-200">
+                {msg.hero.marketsLabel}
+              </p>
+              <p className="mt-1.5 text-lg font-bold tracking-wide text-white sm:text-xl">
+                USA &nbsp;·&nbsp; Finland &nbsp;·&nbsp; Luxembourg &nbsp;·&nbsp; Canada &nbsp;·&nbsp; Scotland
+              </p>
             </div>
           </div>
         </div>
