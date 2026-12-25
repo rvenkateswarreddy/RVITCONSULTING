@@ -71,12 +71,12 @@ export default function Navbar() {
             : "border-slate-200/80 bg-white/95 backdrop-blur-md"
         }`}
       >
-      <div className="site-container flex h-[76px] items-center justify-between gap-6">
+      <div className="site-container flex h-[76px] items-center justify-between gap-3 2xl:gap-6">
         <Link href={localizePath("/", language)} className="flex shrink-0 items-center" aria-label="RV IT Consulting home">
           <BrandLogo />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary navigation">
           {megaNavigation.map((group) => {
             const isActive =
               cleanPathname === group.href ||
@@ -86,14 +86,14 @@ export default function Navbar() {
               <div
                 key={group.id}
                 onMouseEnter={() => setActiveMenu(group.id)}
-                className="relative"
+                className="relative shrink-0"
               >
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={`mega-${group.id}`}
                   onClick={() => setActiveMenu(isOpen ? null : group.id)}
-                  className={`inline-flex items-center gap-1.5 rounded px-3.5 py-2 text-sm font-semibold transition-colors ${
+                  className={`inline-flex items-center gap-1 whitespace-nowrap rounded px-2 py-2 text-[12.5px] font-semibold transition-colors 2xl:px-3 2xl:text-[13.5px] ${
                     isOpen || isActive
                       ? "bg-[#F1F5F9] text-[#1456D9]"
                       : "text-[#172B4D] hover:bg-slate-50 hover:text-[#1456D9]"
@@ -101,57 +101,58 @@ export default function Navbar() {
                 >
                   {group.label}
                   <ChevronDown
-                    size={15}
-                    className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                    size={13}
+                    className={`shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
                     aria-hidden="true"
                   />
                 </button>
               </div>
             );
           })}
-        </nav>
-
-        <div className="hidden items-center gap-3 lg:flex">
           <Link
             href={localizePath("/flight-bookings", language)}
-            className="rounded px-3 py-2 text-sm font-semibold text-[#172B4D] hover:text-[#1456D9]"
+            className={`whitespace-nowrap rounded px-2 py-2 text-[12.5px] font-semibold transition-colors 2xl:px-3 2xl:text-[13.5px] ${
+              cleanPathname === "/flight-bookings"
+                ? "bg-[#F1F5F9] text-[#1456D9]"
+                : "text-[#172B4D] hover:bg-slate-50 hover:text-[#1456D9]"
+            }`}
           >
             Flight Bookings
           </Link>
-          <Link
-            href={localizePath("/careers", language)}
-            className="rounded px-3 py-2 text-sm font-semibold text-[#172B4D] hover:text-[#1456D9]"
-          >
-            Careers
-          </Link>
+        </nav>
+
+        <div className="hidden shrink-0 items-center gap-2 xl:flex 2xl:gap-3">
           <LanguageSelector />
           <Link
             href={localizePath("/contact", language)}
-            className="btn-primary !py-2.5 !px-4 !text-sm"
+            className="btn-primary whitespace-nowrap !py-2 !px-3 !text-[12.5px] 2xl:!px-4 2xl:!text-[13.5px]"
           >
             Discuss your project
-            <ArrowUpRight size={15} aria-hidden="true" />
+            <ArrowUpRight size={14} className="shrink-0" aria-hidden="true" />
           </Link>
         </div>
 
-        <button
-          type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded border border-slate-300 text-[#071C39] lg:hidden"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          data-testid="menu-toggle"
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-        >
-          {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-        </button>
+        <div className="flex items-center gap-2 xl:hidden">
+          <LanguageSelector />
+          <button
+            type="button"
+            className="inline-flex h-10 w-10 items-center justify-center rounded border border-slate-300 text-[#071C39]"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            data-testid="menu-toggle"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          >
+            {mobileOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
 
       {/* Desktop Mega Menu Panel */}
       {currentGroup && (
         <div
           id={`mega-${currentGroup.id}`}
-          className="hidden border-t border-slate-200 bg-white shadow-lg lg:block"
+          className="hidden border-t border-slate-200 bg-white shadow-lg xl:block"
         >
           <div className="site-container py-8">
             <div className="mb-5 flex items-center justify-between border-b border-slate-100 pb-3">
@@ -233,7 +234,7 @@ export default function Navbar() {
         id="mobile-navigation"
         data-open={mobileOpen ? "true" : "false"}
         aria-hidden={!mobileOpen}
-        className={`fixed inset-x-0 top-[76px] bottom-0 z-40 overflow-y-auto bg-white transition-opacity duration-200 lg:hidden ${
+        className={`fixed inset-x-0 top-[76px] bottom-0 z-40 overflow-y-auto bg-white transition-opacity duration-200 xl:hidden ${
           mobileOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
       >

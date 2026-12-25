@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   defaultLocale,
   getLocaleMeta,
@@ -90,7 +90,6 @@ export default function LanguageProvider({
 }) {
   const [language, setLanguageState] = useState<Locale>(initialLocale);
   const pathname = usePathname();
-  const router = useRouter();
 
   useEffect(() => {
     setLanguageState(initialLocale);
@@ -148,22 +147,17 @@ export default function LanguageProvider({
   }, [pathname, language, applyTranslation]);
 
   const setLanguage = (code: Locale) => {
-    const previous = language;
+    if (code === language) return;
     setLanguageState(code);
     document.cookie = `NEXT_LOCALE=${code}; path=/; max-age=31536000; SameSite=Lax`;
+    const meta = getLocaleMeta(code);
+    document.documentElement.lang = meta.code;
+    document.documentElement.dir = meta.dir;
+    setGoogTransCookie(code);
+
     const baseRoute = stripLocalePrefix(pathname || "/");
     const targetUrl = localizePath(baseRoute, code);
-
-    if (code === "en" && previous !== "en") {
-      setGoogTransCookie("en");
-      document.documentElement.lang = "en";
-      document.documentElement.dir = "ltr";
-      window.location.assign(targetUrl);
-      return;
-    }
-
-    applyTranslation(code);
-    router.push(targetUrl);
+    window.location.assign(targetUrl);
   };
 
   return (
