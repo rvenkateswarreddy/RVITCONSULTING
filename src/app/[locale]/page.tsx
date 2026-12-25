@@ -43,7 +43,7 @@ export default async function HomePage({
           alt="RV IT Consulting engineers and consultants working together"
           fill
           priority
-          className="object-cover object-center"
+          className="hero-bg-settle object-cover object-center"
           sizes="100vw"
         />
         <div
@@ -57,13 +57,13 @@ export default async function HomePage({
 
         <div className="site-container relative z-10 py-16 md:py-24 lg:py-28">
           <div className="max-w-3xl">
-            <h1 className="text-4xl font-bold leading-[1.1] !text-white sm:text-5xl lg:text-[3.5rem]">
+            <h1 className="hero-enter-1 text-4xl font-bold leading-[1.1] !text-white sm:text-5xl lg:text-[3.5rem]">
               {msg.hero.title}
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-7 text-slate-200 sm:text-lg">
+            <p className="hero-enter-2 mt-6 max-w-2xl text-base leading-7 text-slate-200 sm:text-lg">
               {msg.hero.description}
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="hero-enter-3 mt-8 flex flex-wrap gap-4">
               <Link href={l("/contact")} className="btn-primary">
                 {msg.hero.primaryCta}
                 <ArrowRight size={16} aria-hidden="true" />
@@ -75,13 +75,16 @@ export default async function HomePage({
                 {msg.hero.secondaryCta}
               </Link>
             </div>
-            <div className="mt-12 border-t border-white/20 pt-5">
+            <div className="hero-enter-4 mt-12 border-t border-white/20 pt-5">
               <p className="text-xs font-medium text-blue-200">
                 {msg.hero.marketsLabel}
               </p>
-              <p className="mt-1.5 text-lg font-bold tracking-wide text-white sm:text-xl">
+              <Link
+                href={l("/staffing")}
+                className="mt-1.5 inline-block text-lg font-bold tracking-wide text-white transition-colors hover:text-blue-200 sm:text-xl"
+              >
                 USA &nbsp;·&nbsp; Finland &nbsp;·&nbsp; Luxembourg &nbsp;·&nbsp; Canada &nbsp;·&nbsp; Scotland
-              </p>
+              </Link>
             </div>
           </div>
         </div>
