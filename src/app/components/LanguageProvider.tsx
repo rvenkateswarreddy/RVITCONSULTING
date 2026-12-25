@@ -51,10 +51,22 @@ export function useLanguage() {
 }
 
 function setGoogTransCookie(code: Locale) {
-  const value = code === "en" ? "/en/en" : `/en/${code}`;
-  document.cookie = `googtrans=${value}; path=/; SameSite=Lax`;
   const host = window.location.hostname;
-  if (host && host !== "localhost" && !/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
+  const isDomain = host && host !== "localhost" && !/^\d+\.\d+\.\d+\.\d+$/.test(host);
+
+  if (code === "en") {
+    document.cookie = "googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax";
+    document.cookie = "googtrans=/en/en; path=/; SameSite=Lax";
+    if (isDomain) {
+      document.cookie = `googtrans=; path=/; domain=.${host}; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax`;
+      document.cookie = `googtrans=/en/en; path=/; domain=.${host}; SameSite=Lax`;
+    }
+    return;
+  }
+
+  const value = `/en/${code}`;
+  document.cookie = `googtrans=${value}; path=/; SameSite=Lax`;
+  if (isDomain) {
     document.cookie = `googtrans=${value}; path=/; domain=.${host}; SameSite=Lax`;
   }
 }
@@ -136,11 +148,21 @@ export default function LanguageProvider({
   }, [pathname, language, applyTranslation]);
 
   const setLanguage = (code: Locale) => {
+    const previous = language;
     setLanguageState(code);
     document.cookie = `NEXT_LOCALE=${code}; path=/; max-age=31536000; SameSite=Lax`;
-    applyTranslation(code);
     const baseRoute = stripLocalePrefix(pathname || "/");
     const targetUrl = localizePath(baseRoute, code);
+
+    if (code === "en" && previous !== "en") {
+      setGoogTransCookie("en");
+      document.documentElement.lang = "en";
+      document.documentElement.dir = "ltr";
+      window.location.assign(targetUrl);
+      return;
+    }
+
+    applyTranslation(code);
     router.push(targetUrl);
   };
 
