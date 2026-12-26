@@ -196,6 +196,123 @@ const es: Messages = {
   },
 };
 
+const ru: Messages = {
+  nav: {
+    services: "Услуги",
+    work: "Проекты и отрасли",
+    talent: "Таланты и поддержка",
+    training: "Обучение",
+    company: "Компания",
+    flightBookings: "Авиабилеты",
+    careers: "Карьера",
+    cta: "Обсудить проект",
+  },
+  hero: {
+    title: "Инженерия технологий. Ценность для бизнеса.",
+    description:
+      "Мы проектируем, разрабатываем и поддерживаем цифровые платформы, помогая компаниям находить необходимых ИТ-специалистов.",
+    primaryCta: "Обсудить проект",
+    secondaryCta: "Наши проекты",
+    marketsLabel: "Оказываем ИТ-услуги и подбор персонала в регионах",
+  },
+  footer: {
+    tagline:
+      "Технологический консалтинг, разработка, поддержка проектов и подбор ИТ-специалистов для международных компаний.",
+    cta: "Обсудить проект",
+    consulting: "ИТ-консалтинг",
+    talentLearning: "Персонал и обучение",
+    companyWork: "Компания и проекты",
+    privacy: "Конфиденциальность",
+    terms: "Условия использования",
+    cookies: "Политика cookies",
+    contact: "Контакты",
+  },
+};
+
+const it: Messages = {
+  ...en,
+  hero: {
+    title: "Ingegneria tecnologica. Valore per il business.",
+    description:
+      "Progettiamo, sviluppiamo e supportiamo piattaforme digitali collegando le aziende ai talenti tecnologici di cui hanno bisogno.",
+    primaryCta: "Parliamo del progetto",
+    secondaryCta: "Esplora i progetti",
+    marketsLabel: "Al servizio di clienti tecnologici e staffing in",
+  },
+};
+
+const pt: Messages = {
+  ...en,
+  hero: {
+    title: "Engenharia tecnológica. Valor para o negócio.",
+    description:
+      "Projetamos, construímos e damos suporte a plataformas digitais enquanto conectamos empresas aos talentos de tecnologia necessários.",
+    primaryCta: "Discutir projeto",
+    secondaryCta: "Ver nosso trabalho",
+    marketsLabel: "Atendendo clientes de tecnologia e recrutamento em",
+  },
+};
+
+const nl: Messages = {
+  ...en,
+  hero: {
+    title: "Technologie-engineering. Zakelijke waarde leveren.",
+    description:
+      "Wij ontwerpen, bouwen en ondersteunen digitale platforms en verbinden bedrijven met het technologietalent dat zij nodig hebben.",
+    primaryCta: "Bespreek uw project",
+    secondaryCta: "Bekijk ons werk",
+    marketsLabel: "Dienstverlening voor technologie- en staffingklanten in",
+  },
+};
+
+const pl: Messages = {
+  ...en,
+  hero: {
+    title: "Inżynieria technologii. Wartość dla biznesu.",
+    description:
+      "Projektujemy, budujemy i wspieramy platformy cyfrowe, łącząc firmy z potrzebnymi specjalistami technologicznymi.",
+    primaryCta: "Omów projekt",
+    secondaryCta: "Zobacz realizacje",
+    marketsLabel: "Wspieramy klientów technologicznych i rekrutacyjnych w",
+  },
+};
+
+const sv: Messages = {
+  ...en,
+  hero: {
+    title: "Teknisk innovation. Affärsnytta i fokus.",
+    description:
+      "Vi designar, bygger och stödjer digitala plattformar och kopplar samman företag med den tekniska kompetens de behöver.",
+    primaryCta: "Diskutera ert projekt",
+    secondaryCta: "Utforska vårt arbete",
+    marketsLabel: "Vi stöttar teknik- och rekryteringskunder i",
+  },
+};
+
+const da: Messages = {
+  ...en,
+  hero: {
+    title: "Teknologisk udvikling. Målbar forretningsværdi.",
+    description:
+      "Vi designer, bygger og supporterer digitale platforme og forbinder virksomheder med de rette teknologispecialister.",
+    primaryCta: "Drøft dit projekt",
+    secondaryCta: "Se vores arbejde",
+    marketsLabel: "Betjener teknologi- og rekrutteringskunder i",
+  },
+};
+
+const el: Messages = {
+  ...en,
+  hero: {
+    title: "Τεχνολογική μηχανική. Επιχειρηματική αξία.",
+    description:
+      "Σχεδιάζουμε, αναπτύσσουμε και υποστηρίζουμε ψηφιακές πλατφόρμες, συνδέοντας τις επιχειρήσεις με εξειδικευμένα τεχνολογικά στελέχη.",
+    primaryCta: "Συζητήστε το έργο σας",
+    secondaryCta: "Δείτε τη δουλειά μας",
+    marketsLabel: "Εξυπηρετούμε πελάτες τεχνολογίας και στελέχωσης σε",
+  },
+};
+
 const ar: Messages = {
   nav: {
     services: "الخدمات",
@@ -229,40 +346,22 @@ const ar: Messages = {
   },
 };
 
-const hi: Messages = {
-  nav: {
-    services: "सेवाएं",
-    work: "प्रोजेक्ट्स और उद्योग",
-    talent: "टैलेंट और सहायता",
-    training: "प्रशिक्षण",
-    company: "कंपनी",
-    flightBookings: "फ्लाइट बुकिंग",
-    careers: "करियर",
-    cta: "अपने प्रोजेक्ट पर चर्चा करें",
-  },
-  hero: {
-    title: "इंजीनियरिंग तकनीक। व्यावसायिक मूल्य की डिलीवरी।",
-    description:
-      "हम डिजिटल प्लेटफॉर्म डिज़ाइन, निर्माण और सपोर्ट करते हैं और व्यवसायों को आवश्यक तकनीकी प्रतिभा से जोड़ते हैं।",
-    primaryCta: "अपने प्रोजेक्ट पर चर्चा करें",
-    secondaryCta: "हमारा काम देखें",
-    marketsLabel: "हम तकनीकी और स्टाफिंग ग्राहकों को सेवा दे रहे हैं",
-  },
-  footer: {
-    tagline:
-      "अंतरराष्ट्रीय उद्यमों को विशेष डिलीवरी, प्रोजेक्ट सपोर्ट और तकनीकी प्रतिभा से जोड़ना।",
-    cta: "अपने प्रोजेक्ट पर चर्चा करें",
-    consulting: "टेक्नोलॉजी कंसल्टिंग",
-    talentLearning: "टैलेंट, सपोर्ट और प्रशिक्षण",
-    companyWork: "कंपनी और प्रोजेक्ट्स",
-    privacy: "गोपनीयता नीति",
-    terms: "सेवा की शर्तें",
-    cookies: "कुकी नीति",
-    contact: "संपर्क करें",
-  },
+const map: Record<Locale, Messages> = {
+  en,
+  fr,
+  de,
+  fi,
+  es,
+  ru,
+  it,
+  pt,
+  nl,
+  pl,
+  sv,
+  da,
+  el,
+  ar,
 };
-
-const map: Record<Locale, Messages> = { en, fr, de, fi, es, ar, hi };
 
 export function getMessages(locale: Locale): Messages {
   return map[locale] ?? en;

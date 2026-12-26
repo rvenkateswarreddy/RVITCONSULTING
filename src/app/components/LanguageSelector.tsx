@@ -53,7 +53,7 @@ export default function LanguageSelector({ compact = false }: { compact?: boolea
         <ul
           role="listbox"
           aria-label="Available languages"
-          className={`absolute z-50 mt-2 w-44 rounded border border-slate-200 bg-white py-1 shadow-lg ${
+          className={`absolute z-50 mt-2 max-h-72 w-48 overflow-y-auto rounded border border-slate-200 bg-white py-1 shadow-lg ${
             compact ? "left-0" : "right-0"
           }`}
         >

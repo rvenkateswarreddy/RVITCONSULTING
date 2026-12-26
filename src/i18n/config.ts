@@ -1,4 +1,20 @@
-export const locales = ["en", "fr", "de", "fi", "es", "ar", "hi"] as const;
+export const locales = [
+  "en",
+  "fr",
+  "de",
+  "fi",
+  "es",
+  "ru",
+  "it",
+  "pt",
+  "nl",
+  "pl",
+  "sv",
+  "da",
+  "el",
+  "ar",
+] as const;
+
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
@@ -15,8 +31,15 @@ export const localeMetaList: LocaleMeta[] = [
   { code: "de", short: "DE", label: "Deutsch", dir: "ltr" },
   { code: "fi", short: "FI", label: "Suomi", dir: "ltr" },
   { code: "es", short: "ES", label: "Español", dir: "ltr" },
+  { code: "ru", short: "RU", label: "Русский", dir: "ltr" },
+  { code: "it", short: "IT", label: "Italiano", dir: "ltr" },
+  { code: "pt", short: "PT", label: "Português", dir: "ltr" },
+  { code: "nl", short: "NL", label: "Nederlands", dir: "ltr" },
+  { code: "pl", short: "PL", label: "Polski", dir: "ltr" },
+  { code: "sv", short: "SV", label: "Svenska", dir: "ltr" },
+  { code: "da", short: "DA", label: "Dansk", dir: "ltr" },
+  { code: "el", short: "EL", label: "Ελληνικά", dir: "ltr" },
   { code: "ar", short: "AR", label: "العربية", dir: "rtl" },
-  { code: "hi", short: "HI", label: "हिन्दी", dir: "ltr" },
 ];
 
 export function isValidLocale(value: string): value is Locale {
